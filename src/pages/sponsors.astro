@@ -10,25 +10,24 @@ const visibleSponsors = await getSponsors();
 const hostOf = (url: string) => new URL(url).host.replace(/^www\./, '');
 
 const funds = [
-  'Time — the scarce input. Sponsorship buys hours to maintain and document, not just to build.',
-  'Infrastructure — domains, CI minutes, and the small recurring costs of keeping things online.',
-  'Accessibility and testing work — the unglamorous parts that make a tool trustworthy.',
+  'Time to fix bugs and write documentation',
+  'Domain renewals and automated builds',
+  'Accessibility checks and browser tests',
 ];
 ---
 
 <Base
-  title="Sponsors — apphane"
-  description="Why sponsor the apphane house, where the support goes, and how to help. Support keeps the lights on; it never buys editorial control."
+  title="Sponsors | apphane"
+  description="Sponsor Aleksei Gurianov’s work on apphane. Contributions help pay for maintenance, documentation and testing."
 >
   <a class="skip" href="#main">Skip to content</a>
   <SiteHeader />
   <main id="main" class="page">
     <div class="page-head">
       <p class="eyebrow">Sponsors<span class="tr" lang="tr" aria-hidden="true">destek</span></p>
-      <h1>Keep a light on.</h1>
+      <h1>Support apphane.</h1>
       <p class="lede">
-        Everything here is open source and free to use. Sponsorship is how people who get value
-        from the house help keep it maintained — and keep the next room getting built.
+        I make these tools free to use. If one saves you time, you can help pay for its upkeep.
       </p>
       <p class="cta-row">
         <a class="btn btn-solid" href={sponsorLink}>Sponsor on GitHub</a>
@@ -44,7 +43,7 @@ const funds = [
     </section>
 
     <section class="block" aria-labelledby="wall-head">
-      <h2 class="eyebrow" id="wall-head">On the wall<span class="tr" lang="tr" aria-hidden="true">duvar</span></h2>
+      <h2 class="eyebrow" id="wall-head">Public sponsors<span class="tr" lang="tr" aria-hidden="true">duvar</span></h2>
       {showSeedNote && (
         <p class="seed-note">
           <strong>Seed placeholder.</strong> The sponsor below is an example showing how names
@@ -80,7 +79,7 @@ const funds = [
         </ul>
       ) : (
         <p class="wall-empty">
-          No names on the wall yet. Be the first to keep a light on — your thanks appears here.
+          No public sponsors to list.
         </p>
       )}
     </section>
@@ -88,14 +87,12 @@ const funds = [
     <section class="block independence" aria-labelledby="indep-head">
       <h2 class="eyebrow" id="indep-head">Editorial independence<span class="tr" lang="tr" aria-hidden="true">bağımsızlık</span></h2>
       <p>
-        Sponsorship funds the work; it does not buy the words. Support never implies an
-        endorsement, and it never shapes what we write or recommend. When a sponsor also appears
-        on the <a href="/recommendations/">recommendations</a> page, that relationship is disclosed
-        in both places. Names and logos are shown only with permission, and removed on request.
+        I choose what to write and recommend. If I recommend a sponsor, I disclose the relationship
+        here and on the <a href="/recommendations/">recommendations</a> page. I show names and logos
+        with permission and remove them on request.
       </p>
       <p class="contact">
-        For in-kind or non-standard support, open an issue on
-        <a href="https://github.com/apphane-dev">GitHub</a>.
+        For other ways to help, <a href="https://github.com/apphane-dev/merkez/issues">open an issue</a>.
       </p>
     </section>
   </main>
@@ -137,7 +134,7 @@ const funds = [
     list-style: none;
     padding: 0;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(22rem, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(22rem, 100%), 1fr));
     gap: 16px 32px;
   }
   .funds li {
@@ -156,8 +153,6 @@ const funds = [
     background: var(--amber);
   }
 
-  /* Each sponsor is a lit window: avatar in an amber frame, the light they
-     keep on. Cards settle in staggered like the house windows up top. */
   .wall {
     list-style: none;
     padding: 0;
@@ -181,7 +176,7 @@ const funds = [
     gap: 4px;
     padding: 24px 16px;
     border: 1px solid var(--cream-faint);
-    border-radius: 12px;
+    border-radius: 3px;
     background: var(--surface-1);
     transition: border-color var(--dur) var(--ease-fluid);
   }
@@ -193,14 +188,12 @@ const funds = [
     width: 88px;
     height: 88px;
     margin-bottom: 12px;
-    border-radius: 12px;
+    border-radius: 3px;
     border: 1.5px solid var(--amber);
-    box-shadow: 0 0 22px var(--glow);
+
     object-fit: cover;
   }
-  .card-link:hover .avatar {
-    box-shadow: 0 0 34px var(--glow);
-  }
+
 
   /* No avatar (manual entries): the dark window panes stand in. */
   .avatar.placeholder {

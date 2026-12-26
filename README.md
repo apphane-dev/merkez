@@ -1,6 +1,6 @@
 # apphane website
 
-Landing page for [apphane](https://apphane.dev) — a house for small, sharp tools.
+The [apphane](https://apphane.dev) project directory. Each project has a Turkish name.
 
 Built with [Astro](https://astro.build), deployed to Cloudflare Pages (project
 `merkez`) via `.github/workflows/deploy.yml` on every push to `main`.
@@ -8,10 +8,10 @@ Built with [Astro](https://astro.build), deployed to Cloudflare Pages (project
 ## Development
 
 ```bash
-npm install
-npm run dev      # local dev server
-npm run build    # production build to ./dist
-npm run preview  # preview the production build
+mise install
+mise run dev      # local dev server
+mise run ci       # run diagnostics and build ./dist
+npm run preview   # serve the production build
 ```
 
 ### Example content
@@ -24,10 +24,14 @@ the `src/data/*` modules).
 
 ## Adding a project
 
-Projects are data-driven: add an entry to `src/data/projects.ts` and its card
-and lit window appear automatically. Dark windows in the strip are placeholders
-for projects not yet public — bump `HOUSE_WINDOWS` if the house runs out of
-rooms.
+Add the project to `src/data/projects.ts` and its 24 × 24 pixel icon to
+`public/art/<id>.png`. The list uses the order of the `projects` array.
+The project name opens its details at `/#<id>`. The arrow links to the project site.
+Add code examples to `src/components/ProjectDetails.astro`.
+
+The home page includes the full project details in HTML and Markdown.
+With JavaScript, the browser moves the selected project into a dialog.
+Without JavaScript, the project links jump to the details below the list.
 
 ## Sponsors
 

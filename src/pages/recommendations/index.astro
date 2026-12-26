@@ -30,11 +30,9 @@ const grouped = order.map((cat) => ({
   <main id="main" class="page">
     <div class="page-head">
       <p class="eyebrow">Recommendations<span class="tr" lang="tr" aria-hidden="true">tavsiye</span></p>
-      <h1>A shelf, not a directory.</h1>
+      <h1>Tools I use.</h1>
       <p class="lede">
-        Things we actually reach for, kept deliberately short. Every entry says <strong>why</strong>,
-        not just what — and carries the date we last looked, so a stale pick shows its age. Any
-        relationship we have with a pick is named on the card.
+        These are my picks for working on apphane. I mark affiliate links and explain what each referral pays.
       </p>
     </div>
 
@@ -108,14 +106,14 @@ const grouped = order.map((cat) => ({
 
   .cards {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
     gap: 16px;
   }
 
   .rec {
     background: var(--surface-1);
     border: 1px solid var(--cream-faint);
-    border-radius: 12px;
+    border-radius: 3px;
     padding: 16px 24px;
     display: flex;
     flex-direction: column;
@@ -126,6 +124,7 @@ const grouped = order.map((cat) => ({
     display: flex;
     justify-content: space-between;
     align-items: baseline;
+    flex-wrap: wrap;
     gap: 8px;
   }
 
@@ -150,7 +149,7 @@ const grouped = order.map((cat) => ({
     text-transform: uppercase;
     letter-spacing: 0.1em;
     color: var(--amber);
-    border: 1px solid var(--glow);
+    border: 1px solid var(--cream-faint);
     border-radius: 999px;
     padding: 2px 8px;
     white-space: nowrap;
