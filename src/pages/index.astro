@@ -17,7 +17,7 @@ import { projects } from '../data/projects';
     <div class="cover">
       <div class="wrap intro">
         <h1>Small tools,<br />one house<span>.</span></h1>
-        <p>Open source software by Aleksei Gurianov.<br />Each project has a Turkish name.</p>
+        <p>Open source software by Aleksei Gurianov.</p>
       </div>
       <Coast />
     </div>
@@ -29,8 +29,8 @@ import { projects } from '../data/projects';
             <a class="project" href={`#${project.id}`} aria-haspopup="dialog">
               <img class="pixel" width="52" height="52" alt="" src={`/art/${project.id}.png`} />
               <span class="label">
-                <strong lang="tr">{project.name}</strong>
-                <span class="meaning">{project.turkish.meaning}</span>
+                <strong lang={project.turkish ? 'tr' : undefined}>{project.name}</strong>
+                {project.turkish && <span class="meaning">{project.turkish.meaning}</span>}
               </span>
               <span class="summary">{project.tagline}
                 {project.status && <span class="status">{project.status.label}</span>}
@@ -55,8 +55,8 @@ import { projects } from '../data/projects';
           <div class="name">
             <img class="pixel" width="52" height="52" alt="" src={`/art/${project.id}.png`} data-md-skip/>
             <div>
-              <h2 id={`${project.id}-title`} lang="tr">{project.name}</h2>
-              <p>Turkish for {project.turkish.meaning}</p>
+              <h2 id={`${project.id}-title`} lang={project.turkish ? 'tr' : undefined}>{project.name}</h2>
+              {project.turkish && <p>Turkish for {project.turkish.meaning}</p>}
             </div>
           </div>
           <ProjectDetails project={project} />

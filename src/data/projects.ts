@@ -3,7 +3,7 @@ export interface Project {
   id: string;
   name: string;
   /** Turkish word the project is named after and its meaning. */
-  turkish: { word: string; meaning: string };
+  turkish?: { word: string; meaning: string };
   tagline: string;
   description: string;
   features: string[];

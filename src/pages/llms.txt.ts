@@ -13,7 +13,7 @@ export async function GET(context: APIContext) {
     [
       '# apphane',
       '',
-      '> apphane is a house for small, open source tools by Aleksei Gurianov, each named in Turkish and built to do one thing well.',
+      '> apphane is a collection of open source tools by Aleksei Gurianov.',
     ],
     [
       '## Projects',

@@ -1,6 +1,6 @@
 # apphane website
 
-The [apphane](https://apphane.dev) project directory. Each project has a Turkish name.
+The [apphane](https://apphane.dev) project directory.
 
 Built with [Astro](https://astro.build), deployed to Cloudflare Pages (project
 `merkez`) via `.github/workflows/deploy.yml` on every push to `main`.
