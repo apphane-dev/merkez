@@ -1,33 +1,31 @@
-/* apphane design system — reworked per the landing page design skill.
-   Single typeface (Manrope), Geist Mono only where monospace is functional.
-   Backgrounds come from the approved dark set; every transition uses the
-   fluid cubic bezier; spacing and type sizes sit on fixed scales. */
 :root {
-  /* Approved dark mode backgrounds only. */
-  --ink: #131209;
-  --ink-raised: var(--surface-1); /* legacy alias -> surface-1 */
-  --surface-1: #181818;
-  --surface-2: #1f1f1f;
-  --surface-3: #272727;
-  --surface-4: #313131;
-
-  --cream: #fcedd2;
-  --cream-dim: #b3aa95;
-  --cream-faint: rgba(252, 237, 210, 0.14);
-  --amber: #fda115;
-  --ember: #d97e0a;
-  --glow: rgba(253, 161, 21, 0.35);
-
+  --paper: #fff9ec;
+  --ink: var(--paper);
+  --surface-1: #f5ecd8;
+  --surface-2: #f1e5ce;
+  --cream: #1a203b;
+  --cream-dim: #50556a;
+  --cream-faint: #d7cebb;
+  --amber: #ae3523;
+  --ember: #81251d;
   --font-body: 'Manrope', system-ui, sans-serif;
-  --font-display: 'Manrope', system-ui, sans-serif; /* one typeface per site */
-  --font-mono: 'Geist Mono', ui-monospace, monospace; /* code and data only */
-
-  --measure: 680px; /* hero cap */
+  --font-display: 'Jersey 10', monospace;
+  --font-mono: 'Geist Mono', monospace;
   --measure-text: 42rem;
-  --page: 82rem;
+  --page: 69rem;
+  --ease-fluid: ease-out;
+  --dur: 180ms;
+}
 
-  --ease-fluid: cubic-bezier(0.32, 0.72, 0, 1);
-  --dur: 700ms;
+:root[data-night] {
+  --paper: #191c35;
+  --surface-1: #272947;
+  --surface-2: #313455;
+  --cream: #fff4d6;
+  --cream-dim: #c6c5dc;
+  --cream-faint: #454565;
+  --amber: #ff9a79;
+  --ember: #ffc9a9;
 }
 
 * {
@@ -36,7 +34,7 @@
 }
 
 html {
-  color-scheme: dark;
+  color-scheme: light;
   scroll-behavior: smooth;
 }
 
@@ -49,11 +47,10 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* The interface never uses italic faces. */
-em,
-i {
-  font-style: normal;
-}
+html[data-night] { color-scheme: dark; }
+button { font: inherit; color: inherit; cursor: pointer; }
+.pixel { image-rendering: pixelated; }
+.wrap { width: min(86%, var(--page)); margin-inline: auto; }
 
 h1,
 h2,
@@ -80,22 +77,22 @@ a:hover {
   color: var(--ember);
 }
 
-a:focus-visible,
-button:focus-visible {
+:focus-visible {
   outline: 2px solid var(--amber);
   outline-offset: 3px;
   border-radius: 4px;
 }
 
-/* Plain inline links get a visible buffer from neighboring words plus a
-   larger invisible hit area. Horizontal margins offset only part of that
-   padding so links do not sit flush against the surrounding sentence. */
+p a:not(.btn) {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
 a:not([class]) {
   padding: 0.18em 0.32em;
   margin: -0.18em -0.16em;
 }
 
-/* Buttons: text-base semibold, 8px vertical and 12px horizontal padding. */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -104,7 +101,7 @@ a:not([class]) {
   font-size: 16px;
   line-height: 24px;
   padding: 8px 12px;
-  border-radius: 8px;
+  border-radius: 3px;
   cursor: pointer;
   transition:
     transform var(--dur) var(--ease-fluid),
@@ -127,7 +124,7 @@ a:not([class]) {
   background: var(--ember);
   color: var(--ink);
   transform: translateY(-2px);
-  box-shadow: 0 8px 24px var(--glow);
+  box-shadow: 3px 3px var(--cream);
 }
 
 .btn-ghost {
@@ -153,25 +150,6 @@ code {
   color: var(--ink);
 }
 
-/* Scroll interpolation: gentle heavy fade up via IntersectionObserver.
-   Initial state only applies when JS is running, so content is never hidden
-   from no-JS visitors. */
-.js [data-reveal] {
-  opacity: 0;
-  translate: 0 64px;
-  filter: blur(12px);
-  transition:
-    opacity 800ms var(--ease-fluid),
-    translate 800ms var(--ease-fluid),
-    filter 800ms var(--ease-fluid);
-}
-
-.js [data-reveal].is-visible {
-  opacity: 1;
-  translate: 0 0;
-  filter: blur(0);
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -185,19 +163,14 @@ code {
     transition-duration: 0.01ms !important;
     transition-delay: 0ms !important;
   }
-  .js [data-reveal] {
-    opacity: 1;
-    translate: 0 0;
-    filter: blur(0);
-  }
 }
 
 /* ---- shared page furniture -------------------------------------------- */
 
 .page {
-  max-width: var(--page);
+  width: min(86%, var(--page));
   margin: 0 auto;
-  padding: 0 24px 64px;
+  padding-bottom: 64px;
 }
 
 /* Skip visual clutter but keep a keyboard target for the main content. */
@@ -206,43 +179,30 @@ code {
   left: -999px;
 }
 .skip:focus {
-  position: static;
+  z-index: 20;
+  left: 0;
+  background: var(--paper);
   display: inline-block;
   margin: 8px 24px;
 }
 
 .eyebrow {
-  font-family: var(--font-body);
-  font-size: 14px;
-  line-height: 20px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.22em;
+  font: 500 16px/1.5 var(--font-body);
   color: var(--amber);
-  margin-bottom: 16px;
+  margin-bottom: 12px;
 }
-
-/* A dimmed Turkish echo trailing the English eyebrow — same voice as the
-   project names, purely decorative (aria-hidden) so it never doubles up for
-   screen readers. Rendered in the word's natural lowercase to keep proper
-   Turkish glyphs (ı ş ğ ü ö ç) intact rather than uppercasing them. */
+h2.eyebrow {
+  color: var(--cream);
+  font: 400 36px/1 var(--font-display);
+}
 .eyebrow .tr {
-  margin-left: 0.6em;
+  margin-left: .7rem;
   color: var(--cream-dim);
-  opacity: 0.6;
-  text-transform: none;
-  letter-spacing: 0.1em;
-  font-weight: 400;
+  font: 14px var(--font-mono);
 }
 
-.eyebrow::before {
-  content: '';
-  display: inline-block;
-  width: 0.55em;
-  height: 0.55em;
-  border-radius: 4px;
-  background: var(--amber);
-  margin-right: 0.7em;
+:root[data-night] img.pixel {
+  filter: drop-shadow(1px 0 #fff2c4) drop-shadow(-1px 0 #fff2c4) drop-shadow(0 1px #fff2c4) drop-shadow(0 -1px #fff2c4);
 }
 
 .page-head {
@@ -252,10 +212,8 @@ code {
 }
 
 .page-head h1 {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 36px; /* text-4xl */
-  line-height: 40px;
+  font: 400 clamp(46px, 6vw, 72px)/.95 var(--font-display);
+  overflow-wrap: anywhere;
 }
 
 .page-head .lede {
@@ -297,12 +255,10 @@ code {
   height: 0.6em;
   border-radius: 4px;
   background: var(--pane, var(--cream-dim));
-  box-shadow: 0 0 10px var(--glow-pane, transparent);
 }
 
 .kind-update {
   --pane: var(--amber);
-  --glow-pane: var(--glow);
 }
 .kind-article {
   --pane: var(--cream);
@@ -318,7 +274,7 @@ code {
   line-height: 16px;
   color: var(--cream);
   border: 1px solid var(--cream-faint);
-  border-radius: 999px;
+  border-radius: 3px;
   padding: 2px 12px;
 }
 
@@ -330,7 +286,7 @@ code {
 
 .seed-note {
   border: 1px dashed var(--cream-faint);
-  border-radius: 12px;
+  border-radius: 3px;
   padding: 8px 12px;
   font-size: 14px;
   line-height: 20px;

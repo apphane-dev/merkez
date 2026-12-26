@@ -27,7 +27,7 @@ export async function GET(context: APIContext) {
     [
       '## Pages',
       '',
-      `- [Home](${md('/')}): Every project with install commands and links, plus the house rules.`,
+      `- [Home](${md('/')}): Project descriptions, examples, install commands and links.`,
       `- [Writing](${md('/writing/')}): Project updates, articles, and notes, newest first.`,
       `- [Recommendations](${md('/recommendations/')}): Tools, libraries, and services we use, each with why and any relationship disclosed.`,
       `- [Sponsors](${md('/sponsors/')}): What sponsorship funds and how to support the work.`,

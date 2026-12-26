@@ -2,8 +2,6 @@ export interface Project {
   /** Slug, also used as the section anchor. */
   id: string;
   name: string;
-  /** What it is for, in 2-5 plain words. */
-  purpose: string;
   /** Turkish word the project is named after and its meaning. */
   turkish: { word: string; meaning: string };
   tagline: string;
@@ -47,41 +45,30 @@ export const projectHomes: Record<ProjectId, string> = {
 /** Every public project, in display order. */
 export const projects: Project[] = [
   {
-    id: 'nehir',
-    name: 'nehir',
-    purpose: 'Window manager',
-    turkish: { word: 'nehir', meaning: 'river' },
-    tagline: 'Windows keep their width. You scroll between them.',
+    id: 'eczane',
+    name: 'eczane',
+    turkish: { word: 'eczane', meaning: 'pharmacy' },
+    tagline: 'Find a pharmacy open after hours in Antalya.',
     description:
-      'A tiling window manager for macOS. It puts windows in columns on a horizontal strip, so opening another one does not squeeze the rest.',
+      'Lists the on-duty (nöbetçi) pharmacies across Antalya province, on a map or by district. The roster comes from the Antalya Chamber of Pharmacists and changes at 08:00 each day.',
     features: [
-      'Workspaces on multiple monitors, with hotkeys',
-      'An overview of all windows and a command palette',
-      'TOML settings that apply when you save',
+      'Sorts by distance from you',
+      'Call or get directions in one tap',
+      'Turkish, English, Russian and German',
+      'Opens the last loaded list when you are offline',
     ],
-    install: {
-      label: 'Install with Homebrew',
-      command: 'brew install --cask guria/tap/nehir',
-    },
-    license: 'GPL-2.0-only',
-    platform: 'macOS 15+',
-    language: 'Swift',
-    home: 'https://nehir.apphane.dev',
-    status: {
-      label: 'Not actively developed',
-      href: 'https://github.com/apphane-dev/nehir/discussions/214',
-    },
-    links: [
-      { label: 'GitHub', href: 'https://github.com/apphane-dev/nehir' },
-      { label: 'Releases', href: 'https://github.com/apphane-dev/nehir/releases' },
-    ],
+    license: 'MIT',
+    platform: 'Web',
+    language: 'Astro',
+    home: 'https://eczane.apphane.dev',
+    action: 'Find a pharmacy',
+    links: [{ label: 'GitHub', href: 'https://github.com/apphane-dev/eczane' }],
   },
   {
     id: 'kahraman',
     name: 'kahraman',
-    purpose: 'Browser testing',
     turkish: { word: 'kahraman', meaning: 'hero' },
-    tagline: 'Browser tests written as the steps a user takes.',
+    tagline: 'Write browser tests using the words on the screen.',
     description:
       'A test library for Storybook and Vitest browser mode. It finds elements by role, accessible name or text, never by CSS selector or test ID.',
     features: [
@@ -105,15 +92,14 @@ export const projects: Project[] = [
   {
     id: 'karkas',
     name: 'karkas',
-    purpose: 'Coding agent workflow',
-    turkish: { word: 'karkas', meaning: 'framework / skeleton' },
-    tagline: 'Give coding agents a way of working in your repository.',
+    turkish: { word: 'karkas', meaning: 'frame' },
+    tagline: 'Keep rules, specs and tasks for coding agents in Git.',
     description:
       'Skills, project rules, specs, a backlog and checks for coding agents. Ask for a change in one sentence. What you agree on stays in Git as plain files.',
     features: [
       'Keeps your stack, commands and task format',
       'Puts your AGENTS.md ahead of its own skills',
-      'Built for T3 Code; some steps may not work in other agent tools',
+      'Some steps require T3 Code',
     ],
     license: 'MIT',
     platform: 'Git repositories',
@@ -128,31 +114,9 @@ export const projects: Project[] = [
     ],
   },
   {
-    id: 'eczane',
-    name: 'eczane',
-    purpose: 'On-duty pharmacies',
-    turkish: { word: 'eczane', meaning: 'pharmacy' },
-    tagline: 'Find a pharmacy open after hours in Antalya.',
-    description:
-      'Lists the on-duty (nöbetçi) pharmacies across Antalya province, on a map or by district. The roster comes from the Antalya Chamber of Pharmacists and changes at 08:00 each day.',
-    features: [
-      'Sorts by distance from you',
-      'Call or get directions in one tap',
-      'Turkish, English, Russian and German',
-      'Opens the last loaded list when you are offline',
-    ],
-    license: 'MIT',
-    platform: 'Web',
-    language: 'Astro',
-    home: 'https://eczane.apphane.dev',
-    action: 'Find a pharmacy',
-    links: [{ label: 'GitHub', href: 'https://github.com/apphane-dev/eczane' }],
-  },
-  {
     id: 'ses',
     name: 'ses',
-    purpose: 'Voice narration',
-    turkish: { word: 'ses', meaning: 'voice / sound' },
+    turkish: { word: 'ses', meaning: 'voice' },
     tagline: 'Turn a script into narration in a cloned voice.',
     description:
       'Give it a Markdown script and a short voice sample. It writes a WAV for each section and one for the whole script, all on your own machine.',
@@ -172,6 +136,35 @@ export const projects: Project[] = [
     links: [
       { label: 'GitHub', href: 'https://github.com/apphane-dev/ses' },
       { label: 'Setup guide', href: 'https://github.com/apphane-dev/ses#getting-started' },
+    ],
+  },
+  {
+    id: 'nehir',
+    name: 'nehir',
+    turkish: { word: 'nehir', meaning: 'river' },
+    tagline: 'Scroll between Mac windows without resizing them.',
+    description:
+      'A tiling window manager for macOS. It puts windows in columns on a horizontal strip, so opening another one does not squeeze the rest.',
+    features: [
+      'Workspaces on multiple monitors, with hotkeys',
+      'An overview of all windows and a command palette',
+      'TOML settings that apply when you save',
+    ],
+    install: {
+      label: 'Install with Homebrew',
+      command: 'brew install --cask guria/tap/nehir',
+    },
+    license: 'GPL-2.0-only',
+    platform: 'macOS 15+',
+    language: 'Swift',
+    home: 'https://nehir.apphane.dev',
+    status: {
+      label: 'Not actively developed',
+      href: 'https://github.com/apphane-dev/nehir/discussions/214',
+    },
+    links: [
+      { label: 'GitHub', href: 'https://github.com/apphane-dev/nehir' },
+      { label: 'Releases', href: 'https://github.com/apphane-dev/nehir/releases' },
     ],
   },
 ];

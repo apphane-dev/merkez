@@ -19,7 +19,10 @@ const examples: Partial<Record<string, Example>> = {
     blocks: [
       {
         language: 'ts',
-        code: `await I.fill(role('textbox', 'Email'), 'ada@example.com')
+        code: `await I.fill(
+  role('textbox', 'Email'),
+  'ada@example.com'
+)
 await I.click(button('Continue'))
 await I.see(heading('Welcome, Ada'))`,
       },
@@ -122,7 +125,7 @@ const example = examples[project.id];
         <p class="label">{project.install.label}</p>
         <div class="command">
           <pre data-language="sh" tabindex="0"><code>{project.install.command}</code></pre>
-          <button type="button" data-copy={project.install.command} aria-label={`Copy command: ${project.install.command}`}>
+          <button hidden type="button" data-copy={project.install.command} aria-label={`Copy command: ${project.install.command}`}>
             Copy
           </button>
         </div>
@@ -182,7 +185,7 @@ const example = examples[project.id];
     font: 400 13px/20px var(--font-mono);
   }
 
-  pre[data-language='text'] {
+  section pre {
     white-space: pre-wrap;
     overflow-wrap: anywhere;
   }
@@ -207,7 +210,31 @@ const example = examples[project.id];
     color: var(--amber);
   }
 
+  .window::after {
+    content: '';
+    display: block;
+    margin-top: 6px;
+    height: 46px;
+    background: repeating-linear-gradient(to bottom, var(--cream-faint) 0 4px, transparent 4px 10px);
+  }
+
+  .window:nth-child(2)::after {
+    background: center 70% / cover url('/art/day.png');
+    image-rendering: pixelated;
+  }
+
+  .window:nth-child(3)::after {
+    content: '$ nehirctl';
+    padding: 6px;
+    font: 13px var(--font-mono);
+    color: var(--paper);
+    background: var(--cream);
+    height: 34px;
+  }
+
   .strip {
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: 12px;
     display: flex;
     gap: 8px;
     padding: 12px;
@@ -217,6 +244,7 @@ const example = examples[project.id];
   }
 
   .window {
+    scroll-snap-align: start;
     flex: 0 0 60%;
     height: 96px;
     padding: 4px 8px;
@@ -225,6 +253,11 @@ const example = examples[project.id];
     border-top-width: 8px;
     font-size: 14px;
     line-height: 20px;
+  }
+
+  @media (max-width: 32rem) {
+    .command { flex-direction: column; align-items: start; }
+    .command pre { width: 100%; white-space: pre-wrap; overflow-wrap: anywhere; }
   }
 
   .command {
@@ -306,6 +339,7 @@ const example = examples[project.id];
 
 <script>
   for (const button of document.querySelectorAll<HTMLButtonElement>('[data-copy]')) {
+    button.hidden = false;
     const status = button.closest('.install')?.querySelector('.copy-status');
     button.addEventListener('click', async () => {
       if (!status) return;

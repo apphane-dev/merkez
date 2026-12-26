@@ -1,46 +1,28 @@
 ---
-const year = new Date().getFullYear();
+import { getPublishedWriting } from '../../lib/writing';
+const writing = await getPublishedWriting();
 ---
 
-<footer class="bottom">
-  <span>© {year} apphane</span>
-  <nav class="foot-nav" aria-label="Footer">
-    <a href="/writing/">Writing</a>
+<footer class="wrap bottom">
+  <span>© {new Date().getFullYear()} apphane</span>
+  <nav aria-label="Footer">
+    <a href="/#residents">Projects</a>
+    {writing.length > 0 && <a href="/writing/">Writing</a>}
     <a href="/recommendations/">Recommendations</a>
     <a href="/sponsors/">Sponsors</a>
     <a href="/rss.xml">RSS</a>
     <a href="/llms.txt">llms.txt</a>
-    <a href="https://github.com/apphane-dev">GitHub</a>
   </nav>
 </footer>
 
 <style>
+  .bottom, nav { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px 24px; }
   .bottom {
-    max-width: var(--page);
-    margin: 0 auto;
-    padding: 32px 24px 40px;
-    border-top: 1px solid var(--cream-faint);
-    display: flex;
     justify-content: space-between;
-    align-items: baseline;
-    gap: 8px 48px;
-    flex-wrap: wrap;
-    font-size: 14px; /* text-sm */
-    line-height: 20px;
+    padding-block: 28px 40px;
     color: var(--cream-dim);
+    font-size: 14px;
   }
-
-  .foot-nav {
-    display: flex;
-    gap: 4px 24px;
-    flex-wrap: wrap;
-  }
-
-  .foot-nav a {
-    color: var(--cream-dim);
-  }
-
-  .foot-nav a:hover {
-    color: var(--amber);
-  }
+  nav a { color: inherit; }
+  nav a:hover { text-decoration: underline; }
 </style>
