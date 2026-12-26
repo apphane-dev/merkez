@@ -1,0 +1,323 @@
+---
+import type { Project } from '../data/projects';
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+
+interface Example {
+  title: string;
+  blocks: { label?: string; language: string; code: string }[];
+}
+
+/** Taken from each project's README. */
+const examples: Partial<Record<string, Example>> = {
+  kahraman: {
+    title: 'A test',
+    blocks: [
+      {
+        language: 'ts',
+        code: `await I.fill(role('textbox', 'Email'), 'ada@example.com')
+await I.click(button('Continue'))
+await I.see(heading('Welcome, Ada'))`,
+      },
+      {
+        label: 'If the heading never appears',
+        language: 'text',
+        code: `✔ I.fill(textbox "Email", "ada@example.com")
+✔ I.click(button "Continue")
+✖ I.see(heading "Welcome, Ada")`,
+      },
+    ],
+  },
+  karkas: {
+    title: 'From a request to the backlog',
+    blocks: [
+      {
+        label: 'You tell the agent',
+        language: 'text',
+        code: 'Long notes get cut off. Not now, put it in the backlog.',
+      },
+      {
+        label: 'It adds a file to your repository',
+        language: 'text',
+        code: 'specs/backlog/long-note-loses-its-end.md',
+      },
+    ],
+  },
+  ses: {
+    title: 'From script to audio',
+    blocks: [
+      {
+        label: 'script.md',
+        language: 'markdown',
+        code: `## 0:00 — Welcome
+
+> Welcome to ses, a voiceover pipeline.`,
+      },
+      {
+        label: 'Output',
+        language: 'text',
+        code: `slide-00-welcome.wav
+full.wav`,
+      },
+    ],
+  },
+};
+
+const example = examples[project.id];
+---
+
+<div class="details">
+  <p class="tagline">{project.tagline}</p>
+
+  {
+    project.status && (
+      <p class="status">
+        <strong>{project.status.label}.</strong> <a href={project.status.href}>Read the status update</a>
+      </p>
+    )
+  }
+
+  <p>{project.description}</p>
+
+  <p class="links">
+    {project.home && <a class="primary" href={project.home}>{project.action ?? `Visit ${project.name}`}</a>}
+    {project.links.map((link) => <>{' '}<a href={link.href}>{link.label}</a></>)}
+  </p>
+
+  {
+    project.id === 'nehir' && (
+      <div class="strip" role="region" aria-label="Example window strip, scrolls sideways" tabindex="0" data-md-skip>
+        {['Editor', 'Browser', 'Terminal', 'Notes'].map((name) => (
+          <div class="window">{name}</div>
+        ))}
+      </div>
+    )
+  }
+
+  {
+    example && (
+      <section>
+        <h3>{example.title}</h3>
+        {example.blocks.map(({ label, language, code }) => (
+          <>
+            {label && <p class="label">{label}</p>}
+            <pre data-language={language} tabindex="0"><code>{code}</code></pre>
+          </>
+        ))}
+      </section>
+    )
+  }
+
+  <ul>
+    {project.features.map((feature) => <li>{feature}</li>)}
+  </ul>
+
+  {
+    project.install && (
+      <div class="install">
+        <p class="label">{project.install.label}</p>
+        <div class="command">
+          <pre data-language="sh" tabindex="0"><code>{project.install.command}</code></pre>
+          <button type="button" data-copy={project.install.command} aria-label={`Copy command: ${project.install.command}`}>
+            Copy
+          </button>
+        </div>
+        <span class="copy-status" role="status" data-md-skip />
+      </div>
+    )
+  }
+
+  <p class="meta">
+    {[project.platform, project.language, project.license].filter(Boolean).join(' · ')}
+  </p>
+</div>
+
+<style>
+  .details {
+    display: grid;
+    /* Lets long code lines scroll instead of widening the dialog. */
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    color: var(--cream);
+    font: 400 16px/24px var(--font-body);
+  }
+
+  .tagline {
+    font-size: 20px;
+    line-height: 28px;
+    font-weight: 700;
+  }
+
+  .status {
+    padding: 8px 12px;
+    border: 2px solid var(--amber);
+  }
+
+  h3 {
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .label,
+  .meta {
+    color: var(--cream-dim);
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  section .label {
+    margin-top: 8px;
+  }
+
+  pre {
+    margin-top: 4px;
+    padding: 12px;
+    overflow-x: auto;
+    background: var(--surface-1);
+    border: 1px solid var(--cream-faint);
+    font: 400 13px/20px var(--font-mono);
+  }
+
+  pre[data-language='text'] {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  pre code {
+    padding: 0;
+    background: none;
+    border: 0;
+    color: inherit;
+    font: inherit;
+  }
+
+  section pre + pre {
+    margin-top: 8px;
+  }
+
+  ul {
+    padding-left: 20px;
+  }
+
+  li::marker {
+    color: var(--amber);
+  }
+
+  .strip {
+    display: flex;
+    gap: 8px;
+    padding: 12px;
+    overflow-x: auto;
+    background: var(--surface-1);
+    border: 1px solid var(--cream-faint);
+  }
+
+  .window {
+    flex: 0 0 60%;
+    height: 96px;
+    padding: 4px 8px;
+    background: var(--paper);
+    border: 2px solid var(--cream);
+    border-top-width: 8px;
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .command {
+    display: flex;
+    gap: 8px;
+    margin-top: 4px;
+  }
+
+  .command pre {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+  }
+
+  button,
+  .primary {
+    min-height: 44px;
+    padding: 8px 16px;
+    border: 2px solid var(--cream);
+    border-radius: 0;
+    box-shadow: 3px 3px 0 var(--cream);
+    font: 700 16px/24px var(--font-body);
+    cursor: pointer;
+  }
+
+  button {
+    background: var(--paper);
+    color: var(--cream);
+  }
+
+  .primary {
+    background: var(--amber);
+    color: var(--paper);
+  }
+
+  button:active,
+  .primary:active {
+    transform: translate(3px, 3px);
+    box-shadow: none;
+  }
+
+  .copy-status {
+    display: block;
+    color: var(--cream-dim);
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .copy-status:not(:empty) {
+    margin-top: 8px;
+  }
+
+  a:not(.primary) {
+    color: var(--cream);
+    text-decoration: underline;
+    text-decoration-color: var(--amber);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 20px;
+  }
+
+  .links a:not(.primary) {
+    padding: 10px 0;
+    margin: 0;
+  }
+
+  :is(a, button, pre, .strip):focus-visible {
+    outline: 3px solid var(--amber);
+    outline-offset: 3px;
+    border-radius: 0;
+  }
+</style>
+
+<script>
+  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-copy]')) {
+    const status = button.closest('.install')?.querySelector('.copy-status');
+    button.addEventListener('click', async () => {
+      if (!status) return;
+      status.textContent = '';
+      try {
+        await navigator.clipboard.writeText(button.dataset.copy ?? '');
+        status.textContent = 'Copied.';
+      } catch {
+        const code = button.parentElement?.querySelector('code');
+        if (code) getSelection()?.selectAllChildren(code);
+        status.textContent = 'Could not copy. The command is selected, so copy it by hand.';
+      }
+    });
+  }
+</script>
