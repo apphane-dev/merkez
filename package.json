@@ -18,6 +18,7 @@
     "@astrojs/rss": "^4.0.19",
     "@astrojs/sitemap": "^3.7.3",
     "@fontsource/geist-mono": "^5.3.0",
+    "@fontsource/jersey-10": "^6.0.0",
     "@fontsource/manrope": "^5.3.0",
     "astro": "^7.2.4",
     "rehype-parse": "^9.0.1",
