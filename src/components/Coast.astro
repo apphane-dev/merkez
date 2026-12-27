@@ -6,15 +6,24 @@ import Cat from './Cat.astro';
   <div class="picture">
     <img class="pixel" src="/art/day.png" width="800" height="240" alt="" fetchpriority="high" />
     <img class="pixel night" src="/art/night.png" width="800" height="240" alt="" />
+    {[[372,47],[613,52],[475,31],[650,38],[360,15]].map(([x,y],n) => (
+      <i class="star" style={`left:${(x-2)/8}%;top:${(y-2)/2.4}%;--n:${n}`} />
+    ))}
     {[0, 1, 2].map(n => (
       <svg aria-hidden="true" class="bird" style={`--n:${n}`} viewBox="0 0 15 6" fill="currentColor">
         <path d="M0 0h4v1h2v1h1v1h1V2h1V1h2V0h4v1h-3v1h-2v1H9v2H6V3H5V2H3V1H0z"/>
       </svg>
     ))}
     {[0, 1, 2].map(n => <i class="smoke" style={`--n:${n}`} />)}
-    {[[33,86],[37,93],[45,82],[46,89],[41,98],[28,92],[49,85],[48,94],[26,84],[20,97]].map(([x,y],n) => (
+    {[[33,86],[37,93],[45,82],[46,89],[41,98],[28,92],[43,85],[44,94],[26,84],[24,97]].map(([x,y],n) => (
       <i class="glint" style={`left:${x}%;top:${y}%;--n:${n}`} />
     ))}
+    <div class="bay" aria-hidden="true">
+      <i class="sup pixel" />
+    </div>
+    <div class="porch" aria-hidden="true">
+      <i class="visitor pixel" />
+    </div>
     <Cat />
   </div>
   <button type="button" class="motion" aria-label="Pause animation" title="Pause animation" hidden>
@@ -48,7 +57,7 @@ import Cat from './Cat.astro';
   }
   .motion:hover { background: #171d3a; }
   .motion:focus-visible { outline-color: white; }
-  .sea:has(.motion[hidden]) :is(i, .bird), .paused :is(i, .bird) { animation-play-state: paused; }
+  .sea:is(.paused, :has(.motion[hidden])) .picture :global(*) { animation-play-state: paused; }
   .paused .pause, .sea:not(.paused) .play { display: none; }
   @media (prefers-reduced-motion: reduce) {
     .motion { display: none; }
@@ -74,6 +83,20 @@ import Cat from './Cat.astro';
   .night { position: absolute; inset: 0; opacity: 0; transition: opacity .45s; }
   :global([data-night]) .night { opacity: 1; }
   .bird, i { position: absolute; }
+  .star { opacity: 0; }
+  @media (prefers-reduced-motion: no-preference) {
+    :global([data-night]) .star {
+      width: .625cqw;
+      aspect-ratio: 1;
+      background: #fff4d2;
+      clip-path: polygon(40% 0,60% 0,60% 40%,100% 40%,100% 60%,60% 60%,60% 100%,40% 100%,40% 60%,0 60%,0 40%,40% 40%);
+      animation: twinkle 8s steps(3) calc(-3.1s * var(--n)) infinite;
+    }
+  }
+  @keyframes twinkle {
+    0%, 12%, 100% { opacity: 0; scale: .4; }
+    6% { opacity: 1; scale: 1; }
+  }
   .bird {
     width: 1.65%;
     top: 28%;
@@ -107,6 +130,71 @@ import Cat from './Cat.astro';
   @keyframes glint {
     0%, 60%, 100% { scale: 0 1; }
     80% { scale: 1.45 1; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .bay {
+      position: absolute;
+      left: 21%;
+      bottom: .125cqw;
+      width: 28cqw;
+      height: 3cqw;
+      pointer-events: none;
+      /* Trace the bushes on both shores. */
+      clip-path: polygon(0 0, 100% 0, 98% 46%, 96% 54%, 89% 67%, 88% 100%, 5% 100%, 3% 70%, 3% 35%);
+    }
+    .sup {
+      width: 5.25cqw;
+      height: 100%;
+      background: url(/art/sup.png) 0 0 / 1200% 100% no-repeat;
+      animation: paddle 1.6s steps(12, jump-none) infinite, crossing 60s steps(266) infinite backwards;
+      animation-delay: 18s;
+    }
+  }
+  @keyframes paddle {
+    to { background-position-x: 100%; }
+  }
+  @keyframes crossing {
+    0%, 100% { translate: 28cqw; scale: 1 1; }
+    40% { translate: -100%; scale: 1 1; animation-timing-function: steps(1); }
+    50% { translate: -100%; scale: -1 1; }
+    90% { translate: 28cqw; scale: -1 1; animation-timing-function: steps(1); }
+  }
+  .porch {
+    position: absolute;
+    left: 63%;
+    bottom: 9.58%;
+    width: 10cqw;
+    height: 2.75cqw;
+    pointer-events: none;
+    /* Follow the edge of the hedge. */
+    clip-path: polygon(0 0, 94% 0, 100% 58%, 100% 86%, 96% 100%, 0 100%);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .visitor {
+      width: 4cqw;
+      height: 100%;
+      background: url(/art/visitor.png) 0 0 / 800% 200%;
+      animation: cross 25s steps(80) infinite both, poses 25s steps(1) infinite both;
+      animation-delay: 8s;
+    }
+  }
+  @keyframes cross {
+    0%, 36%, 100% { translate: 10cqw; }
+    12%, 24% { translate: 0; }
+  }
+  /* Five eight-frame strides per crossing. The second row turns the cat face-on. */
+  @keyframes poses {
+    0%, 24% {
+      background-position: 0 0;
+      animation-timing-function: steps(40);
+    }
+    12%, 36% { background-position: calc(4000% / 7) 0; }
+    12.3% { background-position: 0 100%; animation-timing-function: steps(7); }
+    20% { background-position: 100% 100%; }
+    21% { scale: -1 1; }
+    22% { background-position: calc(600% / 7) 100%; }
+    23% { background-position: calc(500% / 7) 100%; }
+    36% { scale: 1 1; }
   }
   @media (max-width: 53rem) {
     .picture {
