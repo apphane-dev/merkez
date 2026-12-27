@@ -57,7 +57,6 @@ export const projects: Project[] = [
       'Turkish, English, Russian and German',
       'Opens the last loaded list when you are offline',
     ],
-    license: 'MIT',
     platform: 'Web',
     language: 'Astro',
     home: 'https://eczane.apphane.dev',
