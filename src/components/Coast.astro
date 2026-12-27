@@ -48,7 +48,7 @@ import Cat from './Cat.astro';
   }
   .motion:hover { background: #171d3a; }
   .motion:focus-visible { outline-color: white; }
-  .sea:has(.motion[hidden]) :is(i, .bird), .paused :is(i, .bird) { animation-play-state: paused; }
+  .sea:is(.paused, :has(.motion[hidden])) .picture :global(*) { animation-play-state: paused; }
   .paused .pause, .sea:not(.paused) .play { display: none; }
   @media (prefers-reduced-motion: reduce) {
     .motion { display: none; }
