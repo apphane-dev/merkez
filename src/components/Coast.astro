@@ -15,6 +15,9 @@ import Cat from './Cat.astro';
     {[[33,86],[37,93],[45,82],[46,89],[41,98],[28,92],[49,85],[48,94],[26,84],[20,97]].map(([x,y],n) => (
       <i class="glint" style={`left:${x}%;top:${y}%;--n:${n}`} />
     ))}
+    <div class="porch" aria-hidden="true">
+      <i class="visitor pixel" />
+    </div>
     <Cat />
   </div>
   <button type="button" class="motion" aria-label="Pause animation" title="Pause animation" hidden>
@@ -107,6 +110,42 @@ import Cat from './Cat.astro';
   @keyframes glint {
     0%, 60%, 100% { scale: 0 1; }
     80% { scale: 1.45 1; }
+  }
+  .porch {
+    position: absolute;
+    left: 63%;
+    bottom: 9.58%;
+    width: 10cqw;
+    height: 2.75cqw;
+    pointer-events: none;
+    /* Follow the edge of the hedge. */
+    clip-path: polygon(0 0, 94% 0, 100% 58%, 100% 86%, 96% 100%, 0 100%);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .visitor {
+      width: 4cqw;
+      height: 100%;
+      background: url(/art/visitor.png) 0 0 / 800% 200%;
+      animation: cross 25s steps(80) 2s infinite both, poses 25s steps(1) 2s infinite both;
+    }
+  }
+  @keyframes cross {
+    0%, 36%, 100% { translate: 10cqw; }
+    12%, 24% { translate: 0; }
+  }
+  /* Five eight-frame strides per crossing. The second row turns the cat face-on. */
+  @keyframes poses {
+    0%, 24% {
+      background-position: 0 0;
+      animation-timing-function: steps(40);
+    }
+    12%, 36% { background-position: calc(4000% / 7) 0; }
+    12.3% { background-position: 0 100%; animation-timing-function: steps(7); }
+    20% { background-position: 100% 100%; }
+    21% { scale: -1 1; }
+    22% { background-position: calc(600% / 7) 100%; }
+    23% { background-position: calc(500% / 7) 100%; }
+    36% { scale: 1 1; }
   }
   @media (max-width: 53rem) {
     .picture {
