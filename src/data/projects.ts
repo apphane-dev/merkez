@@ -3,7 +3,7 @@ export interface Project {
   id: string;
   name: string;
   /** Turkish word the project is named after and its meaning. */
-  turkish: { word: string; meaning: string };
+  turkish?: { word: string; meaning: string };
   tagline: string;
   description: string;
   features: string[];
@@ -13,7 +13,9 @@ export interface Project {
   language: string;
   /** The project's own subdomain, when it has a home of its own. */
   home?: string;
-  /** Shown on the card when the project is not under normal development; `href` is the status update. */
+  /** Label for the link to `home`; "Visit <name>" when absent. */
+  action?: string;
+  /** Shown when the project is not under normal development; `href` is the status update. */
   status?: { label: string; href: string };
   links: { label: string; href: string }[];
 }
@@ -40,63 +42,41 @@ export const projectHomes: Record<ProjectId, string> = {
   ses: 'https://ses.apphane.dev',
 };
 
-/**
- * Projects currently living in the house. Planned projects get a dark
- * window in the strip but are not listed here until they exist publicly.
- */
+/** Every public project, in display order. */
 export const projects: Project[] = [
   {
-    id: 'nehir',
-    name: 'nehir',
-    turkish: { word: 'nehir', meaning: 'river' },
-    tagline: 'Windows flow in columns, scrolling across your screen.',
+    id: 'eczane',
+    name: 'eczane',
+    turkish: { word: 'eczane', meaning: 'pharmacy' },
+    tagline: 'Find a pharmacy open after hours in Antalya.',
     description:
-      'A scrolling tiling window manager for macOS, built on the Niri column paradigm. Columns scroll horizontally instead of shrinking to fit — your windows keep their size, and you move the river.',
+      'Lists the on-duty (nöbetçi) pharmacies across Antalya province, on a map or by district. The roster comes from the Antalya Chamber of Pharmacists and changes at 08:00 each day.',
     features: [
-      'Scrolling columns in the Niri paradigm',
-      'Workspaces with hotkey switching',
-      'Multiple monitor support',
-      'Overview mode',
-      'Command palette',
-      'IPC control via nehirctl',
-      'Split TOML configuration',
+      'Sorts by distance from you',
+      'Call or get directions in one tap',
+      'Turkish, English, Russian and German',
+      'Opens the last loaded list when you are offline',
     ],
-    install: {
-      label: 'Install with Homebrew',
-      command: 'brew install --cask guria/tap/nehir',
-    },
-    license: 'GPL-2.0-only',
-    platform: 'macOS',
-    language: 'Swift',
-    home: 'https://nehir.apphane.dev',
-    status: {
-      label: 'Not actively developed',
-      href: 'https://github.com/apphane-dev/nehir/discussions/214',
-    },
-    links: [
-      { label: 'GitHub', href: 'https://github.com/apphane-dev/nehir' },
-      { label: 'Discussions', href: 'https://github.com/apphane-dev/nehir/discussions' },
-      { label: 'Releases', href: 'https://github.com/apphane-dev/nehir/releases' },
-    ],
+    platform: 'Web',
+    language: 'Astro',
+    home: 'https://eczane.apphane.dev',
+    action: 'Find a pharmacy',
+    links: [{ label: 'GitHub', href: 'https://github.com/apphane-dev/eczane' }],
   },
   {
     id: 'kahraman',
     name: 'kahraman',
     turkish: { word: 'kahraman', meaning: 'hero' },
-    tagline: 'Accessibility first tests that read like a user’s story.',
+    tagline: 'Write browser tests using the words on the screen.',
     description:
-      'A codecept style test actor and fluent locator DSL for Storybook portable stories and Vitest browser mode. Kahraman steers tests toward roles, accessible names, and visible text so the easiest tests to write are also the ones that reflect what users perceive.',
+      'A test library for Storybook and Vitest browser mode. It finds elements by role, accessible name or text, never by CSS selector or test ID.',
     features: [
-      'Declarative I.see / I.click actor',
-      'Accessibility first locator DSL',
-      'Storybook portable stories',
-      'Vitest browser mode',
-      'Readable failure diagnostics',
-      'Extensible page actors',
-      'React, Vue, and Svelte ready',
+      'Works with React, Vue, Svelte and other Storybook renderers',
+      'Failures list the steps that led to them',
+      'Supports Storybook 9, 10 and 11',
     ],
     install: {
-      label: 'Install from npm',
+      label: 'Add to a Storybook project',
       command: 'npm install --save-dev kahraman',
     },
     license: 'MIT',
@@ -106,87 +86,84 @@ export const projects: Project[] = [
     links: [
       { label: 'GitHub', href: 'https://github.com/apphane-dev/kahraman' },
       { label: 'npm', href: 'https://www.npmjs.com/package/kahraman' },
-      { label: 'Releases', href: 'https://github.com/apphane-dev/kahraman/releases' },
     ],
   },
   {
     id: 'karkas',
     name: 'karkas',
-    turkish: { word: 'karkas', meaning: 'framework / skeleton' },
-    tagline: 'An opinionated modern React stack, wired end to end.',
+    turkish: { word: 'karkas', meaning: 'frame' },
+    tagline: 'Keep rules, specs and tasks for coding agents in Git.',
     description:
-      'A reference application and template for a modern React stack — Nub for packaging, React 19, Reatom state, Panda CSS with Park UI components, ParaglideJS i18n, and Storybook portable stories tested with Vitest browser mode through kahraman. Organized by Feature-Sliced Design so the skeleton stays legible as it grows.',
+      'Skills, project rules, specs, a backlog and checks for coding agents. Ask for a change in one sentence. What you agree on stays in Git as plain files.',
     features: [
-      'Nub + mise + hk toolchain',
-      'React 19 with Reatom state',
-      'Panda CSS and Park UI components',
-      'ParaglideJS internationalization',
-      'Storybook portable stories',
-      'kahraman driven Vitest tests',
-      'Feature-Sliced Design layout',
+      'Keeps your stack, commands and task format',
+      'Puts your AGENTS.md ahead of its own skills',
+      'Some steps require T3 Code',
     ],
-    install: {
-      label: 'Clone the template',
-      command: 'git clone https://github.com/apphane-dev/karkas.git',
-    },
     license: 'MIT',
-    platform: 'Web',
-    language: 'TypeScript',
+    platform: 'Git repositories',
+    language: 'Markdown',
     home: 'https://karkas.apphane.dev',
     links: [
       { label: 'GitHub', href: 'https://github.com/apphane-dev/karkas' },
-      { label: 'Demo', href: 'https://karkas.apphane.dev' },
-      { label: 'Storybook', href: 'https://karkas.apphane.dev/storybook/' },
+      {
+        label: 'Setup guide',
+        href: 'https://github.com/apphane-dev/karkas#getting-started',
+      },
     ],
-  },
-  {
-    id: 'eczane',
-    name: 'eczane',
-    turkish: { word: 'eczane', meaning: 'pharmacy' },
-    tagline: 'The on duty pharmacy in Antalya, found fast.',
-    description:
-      'A static, multilingual, installable web app for finding on duty (nöbetçi) pharmacies in Antalya. A scraper commits a static city snapshot and the browser does the rest — grouped listings, maps, calling, directions, and nearest first geolocation — with no backend to run.',
-    features: [
-      'On duty pharmacies in Antalya',
-      'District grouped listings',
-      'Nearest first geolocation sort',
-      'MapLibre GL maps',
-      'Phone, WhatsApp, and directions',
-      'Turkish, English, and Russian',
-      'Installable offline app shell',
-    ],
-    platform: 'Web',
-    language: 'Astro',
-    home: 'https://eczane.apphane.dev',
-    links: [{ label: 'GitHub', href: 'https://github.com/apphane-dev/eczane' }],
   },
   {
     id: 'ses',
     name: 'ses',
-    turkish: { word: 'ses', meaning: 'voice / sound' },
-    tagline: 'Clone a voice, then narrate a whole script in it.',
+    turkish: { word: 'ses', meaning: 'voice' },
+    tagline: 'Turn a script into narration in a cloned voice.',
     description:
-      'A local voice cloning voiceover pipeline: give it a voice sample, a Markdown script, and settings, and it returns narration in that voice — one WAV per section plus a concatenated full.wav. Everything runs on your own machine through a staged synthesis pipeline, with quality gates that reroll garbled or overly paused takes.',
+      'Give it a Markdown script and a short voice sample. It writes a WAV for each section and one for the whole script, all on your own machine.',
     features: [
-      'Qwen3-TTS voice cloning',
-      'ICL and x-vector clone modes',
-      'Staged synthesis pipeline',
-      'Garble and pause quality gates',
-      'Safe LavaSR enhancement',
-      'Markdown script format',
-      'Runs locally on MPS or CPU',
+      'Retries garbled takes and long silences',
+      'Re-renders one section after an edit',
+      'Works offline after the first run downloads about 2.6 GB of models',
     ],
     install: {
-      label: 'Clone the repo',
+      label: 'Get the source',
       command: 'git clone https://github.com/apphane-dev/ses.git',
     },
     license: 'MIT',
-    platform: 'macOS',
+    platform: 'macOS / Linux',
     language: 'Python',
     home: 'https://ses.apphane.dev',
-    links: [{ label: 'GitHub', href: 'https://github.com/apphane-dev/ses' }],
+    links: [
+      { label: 'GitHub', href: 'https://github.com/apphane-dev/ses' },
+      { label: 'Setup guide', href: 'https://github.com/apphane-dev/ses#getting-started' },
+    ],
+  },
+  {
+    id: 'nehir',
+    name: 'nehir',
+    turkish: { word: 'nehir', meaning: 'river' },
+    tagline: 'Scroll between Mac windows without resizing them.',
+    description:
+      'A tiling window manager for macOS. It puts windows in columns on a horizontal strip, so opening another one does not squeeze the rest.',
+    features: [
+      'Workspaces on multiple monitors, with hotkeys',
+      'An overview of all windows and a command palette',
+      'TOML settings that apply when you save',
+    ],
+    install: {
+      label: 'Install with Homebrew',
+      command: 'brew install --cask guria/tap/nehir',
+    },
+    license: 'GPL-2.0-only',
+    platform: 'macOS 15+',
+    language: 'Swift',
+    home: 'https://nehir.apphane.dev',
+    status: {
+      label: 'Not actively developed',
+      href: 'https://github.com/apphane-dev/nehir/discussions/214',
+    },
+    links: [
+      { label: 'GitHub', href: 'https://github.com/apphane-dev/nehir' },
+      { label: 'Releases', href: 'https://github.com/apphane-dev/nehir/releases' },
+    ],
   },
 ];
-
-/** Total windows in the strip: lit ones are shipped projects, dark ones are rooms being furnished. */
-export const HOUSE_WINDOWS = 6;

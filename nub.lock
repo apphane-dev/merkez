@@ -17,6 +17,9 @@ importers:
       '@fontsource/geist-mono':
         specifier: ^5.3.0
         version: 5.3.0
+      '@fontsource/jersey-10':
+        specifier: ^6.0.0
+        version: 6.0.0
       '@fontsource/manrope':
         specifier: ^5.3.0
         version: 5.3.0
@@ -421,6 +424,9 @@ packages:
 
   '@fontsource/geist-mono@5.3.0':
     resolution: {integrity: sha512-UtJ1BBBCVpMYdIcW7nEB45UAoAw5M53ZXs2t0ciPW+IokuAAIc56M8+kW5tXbRJCTpDw4XTtU7proT6NdQAHTg==}
+
+  '@fontsource/jersey-10@6.0.0':
+    resolution: {integrity: sha512-sIXYDsjuZK6TGO6BvnAWdwU9l7CoE0okADkQ0mgxzFgHRXO8IACy0HJ3bcDGmRER0E0G+iLSTjoW1YbHJVQbBQ==}
 
   '@fontsource/manrope@5.3.0':
     resolution: {integrity: sha512-obJ1Dv3+uCA6HlHgW8u4BGYxJR9In2HW7gjJhlflEvkrj1X1iSEwu0fToL+JYGC/FEKFfIz1sBuPduvcL2gIAA==}
@@ -2331,6 +2337,8 @@ snapshots:
     optional: true
 
   '@fontsource/geist-mono@5.3.0': {}
+
+  '@fontsource/jersey-10@6.0.0': {}
 
   '@fontsource/manrope@5.3.0': {}
 

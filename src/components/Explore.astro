@@ -1,0 +1,54 @@
+---
+const links = [
+  { href: '/atiklar/', title: 'Atıklar', lang: 'tr', art: 'atiklar', note: 'Experiments that never shipped.' },
+  { href: '/recommendations/', title: 'Tools I use', art: 'toolbox', note: 'My picks for coding and testing.' },
+];
+---
+
+<nav class="wrap" aria-label="Explore apphane">
+  <ul>
+    {links.map(link => (
+      <li>
+        <a class="destination" href={link.href}>
+          <img class="pixel" src={`/art/${link.art}.png`} width="124" height="66" loading="lazy" alt="" data-md-skip />
+          <span>
+            <strong lang={link.lang}>{link.title}</strong>
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="currentColor">
+              <path d="M9 2h2v2h2v2h2v2h2v2h-2v2h-2v2h-2v2H9v-2h2v-2h2v-2H1V8h12V6h-2V4H9z"/>
+            </svg>
+            <span class="note">{link.note}</span>
+          </span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>
+
+<style>
+  ul {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px 32px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--cream-faint);
+  }
+  .destination {
+    color: var(--cream);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  img { width: clamp(84px, 10vw, 124px); height: auto; }
+  strong { font: 400 32px/1 var(--font-display); }
+  svg { display: inline-block; vertical-align: baseline; margin-left: 6px; transition: translate .15s steps(2); }
+  .note { display: block; text-wrap: pretty; font-size: 15px; line-height: 1.45; color: var(--cream-dim); }
+  .destination:is(:hover, :focus-visible) :is(strong, svg) { color: var(--amber); }
+  .destination:is(:hover, :focus-visible) svg { translate: 4px; }
+  @media (max-width: 46rem) {
+    ul { grid-template-columns: 1fr; gap: 20px; }
+    .destination { gap: 12px; }
+    .note { font-size: 14px; }
+  }
+</style>

@@ -13,7 +13,7 @@ export async function GET(context: APIContext) {
     [
       '# apphane',
       '',
-      '> apphane is a house for small, open source tools by Aleksei Gurianov, each named in Turkish and built to do one thing well.',
+      '> apphane is a collection of open source tools by Aleksei Gurianov.',
     ],
     [
       '## Projects',
@@ -27,7 +27,8 @@ export async function GET(context: APIContext) {
     [
       '## Pages',
       '',
-      `- [Home](${md('/')}): Every project with install commands and links, plus the house rules.`,
+      `- [Home](${md('/')}): Project descriptions, examples and install commands.`,
+      `- [Atıklar](${md('/atiklar/')}): Experiments that never shipped.`,
       `- [Writing](${md('/writing/')}): Project updates, articles, and notes, newest first.`,
       `- [Recommendations](${md('/recommendations/')}): Tools, libraries, and services we use, each with why and any relationship disclosed.`,
       `- [Sponsors](${md('/sponsors/')}): What sponsorship funds and how to support the work.`,

@@ -1,4 +1,5 @@
-import { defineCollection, reference, z } from 'astro:content';
+import { z } from 'astro/zod';
+import { defineCollection, reference } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { PROJECT_IDS } from './data/projects';
 import { TOPIC_IDS, KIND_IDS } from './data/topics';
@@ -47,7 +48,7 @@ const authors = defineCollection({
   schema: z.object({
     name: z.string(),
     bio: z.string().optional(),
-    links: z.array(z.object({ label: z.string(), url: z.string().url() })).default([]),
+    links: z.array(z.object({ label: z.string(), url: z.url() })).default([]),
   }),
 });
 

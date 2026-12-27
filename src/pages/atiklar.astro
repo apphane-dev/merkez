@@ -1,0 +1,59 @@
+---
+import Base from '../layouts/Base.astro';
+import SiteHeader from '../components/site/SiteHeader.astro';
+import SiteFooter from '../components/site/SiteFooter.astro';
+import { atiklar } from '../data/atiklar';
+
+const description = 'Experiments that never shipped but are still worth a look.';
+---
+
+<Base title="Atıklar | apphane" description={description}>
+  <a class="skip" href="#main">Skip to content</a>
+  <SiteHeader />
+  <main id="main" class="page">
+    <header>
+      <img class="pixel" src="/art/atiklar.png" width="372" height="198"
+        alt="An orange cat peeks out of a box of spare parts." data-md-skip />
+      <h1 lang="tr">Atıklar</h1>
+      <p>{description}</p>
+      {atiklar.length === 0 && <p class="empty" data-md-skip>Just the cat in here for now.</p>}
+    </header>
+
+    {atiklar.map(entry => (
+      <article id={entry.id}>
+        <h2>{entry.title}</h2>
+        <p>{entry.note}</p>
+        {entry.links.length > 0 && (
+          <p class="links">
+            {entry.links.map(link => <>{' '}<a href={link.href}>{link.label}</a></>)}
+          </p>
+        )}
+      </article>
+    ))}
+
+    <p class="back"><a href="/#residents">See what shipped <span aria-hidden="true">→</span></a></p>
+  </main>
+  <SiteFooter />
+</Base>
+
+<style>
+  main {
+    max-width: var(--measure-text);
+    padding-block: clamp(32px, 7vw, 88px);
+  }
+  header, .back { text-align: center; }
+  img { height: auto; margin: 0 auto 24px; }
+  h1 { font: 400 clamp(56px, 8vw, 84px)/.95 var(--font-display); }
+  p { color: var(--cream-dim); margin-top: 12px; }
+  header p { font-size: 18px; line-height: 1.5; }
+  .empty { font: 14px/1.5 var(--font-mono); }
+  article {
+    border-top: 1px dashed var(--cream-faint);
+    margin-top: 32px;
+    padding-top: 24px;
+    overflow-wrap: anywhere;
+  }
+  h2 { font-size: 24px; letter-spacing: -.03em; }
+  .links { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+  .back { margin-top: 36px; font-weight: 700; }
+</style>

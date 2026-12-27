@@ -12,15 +12,14 @@ import SiteFooter from '../components/site/SiteFooter.astro';
   <a class="skip" href="#main">Skip to content</a>
   <SiteHeader />
   <main id="main" class="page lost">
-    <p class="code" aria-hidden="true">404</p>
-    <h1>This room is dark.</h1>
+    <img class="pixel" src="/art/house.png" width="96" height="96" alt="" />
+    <h1>404. Room not found.</h1>
     <p class="lede">
-      The page you were looking for is not part of the house. The lights you can follow are on
-      the front page.
+      This address does not match a page on apphane.
     </p>
     <div class="actions">
       <a class="btn btn-solid" href="/">Back to the house</a>
-      <a class="btn btn-ghost" href="/writing/">Read the writing</a>
+      <a class="btn btn-ghost" href="/#residents">Browse projects</a>
     </div>
   </main>
   <SiteFooter />
@@ -33,19 +32,8 @@ import SiteFooter from '../components/site/SiteFooter.astro';
     padding-bottom: 96px;
   }
 
-  .code {
-    font-family: var(--font-mono);
-    font-size: 60px; /* text-6xl */
-    line-height: 1;
-    color: var(--amber);
-  }
-
-  h1 {
-    margin-top: 24px;
-    font-weight: 700;
-    font-size: 36px; /* text-4xl */
-    line-height: 40px;
-  }
+  img { margin: auto; }
+  h1 { font: 400 clamp(44px, 7vw, 76px)/1 var(--font-display); }
 
   .lede {
     max-width: 680px;

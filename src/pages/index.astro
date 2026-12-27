@@ -2,306 +2,237 @@
 import Base from '../layouts/Base.astro';
 import SiteHeader from '../components/site/SiteHeader.astro';
 import SiteFooter from '../components/site/SiteFooter.astro';
-import WindowStrip from '../components/WindowStrip.astro';
-import ProjectCard from '../components/ProjectCard.astro';
+import Coast from '../components/Coast.astro';
+import Explore from '../components/Explore.astro';
+import ProjectDetails from '../components/ProjectDetails.astro';
 import { projects } from '../data/projects';
-
-/**
- * B11 tagline reveal copy. Two lines at text-5xl inside the 680px hero cap;
- * each word activates individually, in reading order, as the section scrolls
- * into view.
- */
-const TAGLINE = 'Small tools, built in the open, each doing one thing well.';
-const taglineWords = TAGLINE.split(' ');
 ---
 
 <Base
-  title="apphane — a house for small, sharp tools"
-  description="apphane, from the Turkish suffix hane meaning “house of”, is the home of our apps, tools, and ideas. Open source by default, each named in Turkish, each built to do one thing well."
+  title="apphane | Small tools, one house"
+  description="Open source software by Aleksei Gurianov. Find a pharmacy in Antalya, test a web app, manage Mac windows, work with coding agents or narrate a script."
 >
   <a class="skip" href="#main">Skip to content</a>
-  <SiteHeader />
-
+  <div class="mast"><SiteHeader /></div>
   <main id="main">
-    <!-- Hero: headline, subheadline, primary CTA, proof, visual. -->
-    <section class="hero">
-      <img
-        class="mark"
-        src="/apphane-logo.png"
-        alt="apphane — a house drawn with curly braces, windows lit amber. Apps, tools, ideas."
-        width="96"
-        height="96"
-        fetchpriority="high"
-      />
-      <h1>A house for<br />small, sharp tools.</h1>
-      <p class="sub">
-        <strong>apphane</strong>, from the Turkish suffix <span lang="tr">hane</span> meaning
-        “house of”, is where our apps, tools, and ideas live. Each project is named in Turkish,
-        open source by default, and built to do one thing well.
-      </p>
-      <div class="cta-row" data-md-skip>
-        <a class="btn btn-solid" href="#residents">See the projects</a>
+    <div class="cover">
+      <div class="wrap intro">
+        <h1>Small tools,<br />one house<span>.</span></h1>
+        <p>Open source software by Aleksei Gurianov.</p>
       </div>
-      <p class="proof">
-        Open source by default. Nehir ships under GPL 2.0, Kahraman under MIT, with every
-        dependency credited file by file.
-      </p>
-      <div class="strip-wrap" data-md-skip>
-        <WindowStrip />
-      </div>
-    </section>
-
-    <!-- B11 tagline reveal: its own moment, mid page. -->
-    <section class="tagline-section" aria-label="What apphane stands for">
-      <p class="tagline" data-tagline>
-        {
-          taglineWords.map((word, i) => (
-            <>
-              {i > 0 && ' '}
-              <span class="word" style={`transition-delay: ${i * 80}ms`}>
-                {word}
+      <Coast />
+    </div>
+    <section id="residents" class="wrap" aria-labelledby="projects">
+      <h2 id="projects">Projects</h2>
+      <ul data-md-skip>
+        {projects.map(project => (
+          <li>
+            <a class="project" href={`#${project.id}`} aria-haspopup="dialog">
+              <img class="pixel" width="52" height="52" alt="" src={`/art/${project.id}.png`} />
+              <span class="label">
+                <strong lang={project.turkish ? 'tr' : undefined}>{project.name}</strong>
+                {project.turkish && <span class="meaning">{project.turkish.meaning}</span>}
               </span>
-            </>
-          ))
-        }
-      </p>
+              <span class="summary">{project.tagline}
+                {project.status && <span class="status">{project.status.label}</span>}
+              </span>
+              <span class="platform">{project.platform}</span>
+            </a>
+            {project.home && (
+              <a class="visit" href={project.home} aria-label={project.action ?? `Visit ${project.name}`} title={project.action ?? `Visit ${project.name}`}>
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path d="M8 1h11v11h-3V6h-2v2h-2v2h-2v2H8v2H6v2H3v-3h2v-2h2V9h2V7h2V5h2V4H8z"/>
+                </svg>
+              </a>
+            )}
+          </li>
+        ))}
+      </ul>
     </section>
 
-    <section class="residents" id="residents" aria-labelledby="residents-heading">
-      <h2 class="eyebrow" id="residents-heading">In the house<span class="tr" lang="tr" aria-hidden="true">hane</span></h2>
-      <div class="cards">
-        {projects.map((project) => <ProjectCard project={project} />)}
-      </div>
-    </section>
+    <div id="panels" class="wrap">
+      {projects.map(project => (
+        <article id={project.id}>
+          <div class="name">
+            <img class="pixel" width="52" height="52" alt="" src={`/art/${project.id}.png`} data-md-skip/>
+            <div>
+              <h2 id={`${project.id}-title`} lang={project.turkish ? 'tr' : undefined}>{project.name}</h2>
+              {project.turkish && <p>Turkish for {project.turkish.meaning}</p>}
+            </div>
+          </div>
+          <ProjectDetails project={project} />
+        </article>
+      ))}
+      <article id="about">
+        <div class="name">
+          <img class="pixel" width="52" height="52" alt="" src="/art/house.png" data-md-skip/>
+          <h2 id="about-title">About apphane</h2>
+        </div>
+        <p>
+          I’m <a href="https://github.com/Guria">Aleksei Gurianov</a>. I make the software here.
+          In Turkish, <i lang="tr">hane</i> means house. Put it after <i>app</i> and you get the name on the door.
+        </p>
+        <p>
+          You can hear the same ending in <a href="#eczane" lang="tr">eczane</a>, the Turkish word
+          for pharmacy. It comes from <i lang="tr">ecza</i>, medicines, and <i lang="tr">hane</i>.
+          Look for a red E on the streets of Antalya.
+        </p>
+        <p>
+          You can <a href="https://github.com/apphane-dev">read the code</a>, see
+          <a href="/recommendations/">the tools I use</a> or <a href="/sponsors/">sponsor my work</a>.
+        </p>
+      </article>
+    </div>
 
-    <section class="ethos" aria-labelledby="ethos-heading" data-reveal>
-      <h2 class="eyebrow" id="ethos-heading">House rules<span class="tr" lang="tr" aria-hidden="true">kurallar</span></h2>
-      <div class="rules">
-        <div class="rule">
-          <h3>Open source by default</h3>
-          <p>
-            The code lives in the open, under real licenses. Nehir ships as GPL 2.0 and Kahraman
-            as MIT.
-          </p>
-        </div>
-        <div class="rule">
-          <h3>Lineage stays visible</h3>
-          <p>
-            Tools built on other people's work say so, file by file. Nehir credits its OmniWM
-            foundation in a <a href="https://github.com/apphane-dev/nehir/blob/main/NOTICE.md"
-              >NOTICE</a
-            > that tracks the provenance of every source file.
-          </p>
-        </div>
-        <div class="rule">
-          <h3>One thing, done well</h3>
-          <p>
-            Each project keeps a deliberately narrow scope. Nehir is one layout model, scrolling
-            columns, not a window manager for every taste.
-          </p>
-        </div>
-      </div>
-    </section>
+    <dialog closedby="any">
+      <form method="dialog">
+        <button aria-label="Close">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true">
+            <path d="M1 1h4v4h3v2h2V5h3V1h4v4h-4v3h-2v2h2v3h4v4h-4v-4h-3v-2H8v2H5v4H1v-4h4v-3h2V8H5V5H1z"/>
+          </svg>
+        </button>
+      </form>
+    </dialog>
 
-    <section class="closing" aria-labelledby="closing-heading" data-reveal>
-      <h2 id="closing-heading">Pull up a chair.</h2>
-      <p>
-        Take a tool, read the code, or open an issue and help furnish a room. The whole house is
-        on GitHub.
-      </p>
-      <a class="btn btn-solid" href="https://github.com/apphane-dev">Explore apphane on GitHub</a>
-    </section>
+    <Explore />
   </main>
-
   <SiteFooter />
 </Base>
 
+<script>
+  const panels = document.querySelector<HTMLElement>('#panels')!;
+  const dialog = document.querySelector('dialog')!;
+  const articles = [...panels.querySelectorAll('article')];
+  panels.hidden = true;
+  function showPanel() {
+    const article = articles.find(item => '#' + item.id === location.hash);
+    // A queued close can arrive after Forward restores the project URL.
+    const current = dialog.querySelector('article');
+    if (current) panels.append(current);
+    if (!article) {
+      dialog.close();
+      return;
+    }
+    dialog.append(article);
+    dialog.setAttribute('aria-labelledby', article.id + '-title');
+    if (!dialog.open) dialog.showModal();
+    dialog.scrollTop = 0;
+    dialog.querySelector('button')!.focus({ preventScroll: true });
+  }
+  document.addEventListener('click', event => {
+    if (!(event.target instanceof Element) || event.defaultPrevented) return;
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const link = event.target.closest('a');
+    if (!link || link.origin !== location.origin || link.pathname !== location.pathname) return;
+    if (!articles.some(item => '#' + item.id === link.hash)) return;
+    event.preventDefault();
+    if (dialog.open) history.replaceState(history.state, '', link.hash);
+    else history.pushState({ panel: true }, '', link.hash);
+    showPanel();
+  });
+  window.addEventListener('hashchange', showPanel);
+  dialog.addEventListener('close', () => {
+    if (dialog.open) return;
+    const current = dialog.querySelector('article');
+    if (!current) return;
+    panels.append(current);
+    if (location.hash !== '#' + current.id) return;
+    if (history.state?.panel) history.back();
+    else history.replaceState(null, '', location.pathname + location.search);
+  });
+  showPanel();
+</script>
+
 <style>
-  main {
-    max-width: var(--page);
-    margin: 0 auto;
-    padding: 0 24px 64px;
+  .mast { position: absolute; width: 100%; z-index: 1; }
+  .cover {
+    --scene: max(100vw, clamp(1270px, 141vw, 1950px));
+    position: relative;
+    isolation: isolate;
+    height: calc(var(--scene) * .3);
   }
-
-  /* ---- hero ---- */
-
-  .hero {
-    text-align: center;
-    padding: 24px 0 80px;
+  .intro { position: absolute; inset: 23% 0 auto; }
+  .intro :is(h1, p) { width: fit-content; }
+  h1 { font: 400 min(calc(var(--scene) * .052), 100px)/.82 var(--font-display); }
+  h1 span { color: #da4127; }
+  :global([data-night]) h1 span { color: #ff935e; }
+  .intro p {
+    margin-top: clamp(14px, 1.4vw, 26px);
+    font-size: clamp(16px, 1.38vw, 20px);
+    line-height: 1.46;
+    font-weight: 600;
+    letter-spacing: -.025em;
   }
-
-  .mark {
-    width: 96px;
-    height: 96px;
-    margin: 0 auto;
-  }
-
-  h1 {
-    /* B5: the one permitted gradient, on the heading text only. */
-    background: linear-gradient(90deg, #ffffff 0%, #9b9b9b 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    max-width: 680px;
-    margin: 24px auto 0;
-    font-weight: 700;
-    font-size: 48px; /* text-5xl */
-    line-height: 1;
-  }
-
-  .sub {
-    max-width: 680px;
-    margin: 24px auto 0;
-    font-size: 18px; /* text-lg */
-    line-height: 28px;
-    color: var(--cream-dim);
-  }
-
-  .sub strong {
+  #residents { padding-block: clamp(24px, 2.5vw, 48px) 36px; }
+  .name { display: flex; align-items: center; gap: 16px; }
+  h2 { font: 400 44px/.95 var(--font-display); }
+  button { background: none; border: 0; padding: 11px; }
+  form button:hover { background: var(--surface-1); }
+  ul { padding: 0; list-style: none; margin-top: 16px; border-bottom: 1px solid var(--cream-faint); }
+  li { border-top: 1px solid var(--cream-faint); display: flex; align-items: center; }
+  .project {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 52px 16% 1fr auto;
+    align-items: center;
+    gap: clamp(16px, 2vw, 32px);
+    padding: 18px 22px 18px 2px;
     color: var(--cream);
   }
-
-  .cta-row {
-    margin-top: 32px;
-  }
-
-  .proof {
-    margin-top: 16px;
-    font-size: 14px; /* text-sm */
-    line-height: 20px;
-    color: var(--cream-dim);
-  }
-
-  .strip-wrap {
-    margin-top: 48px;
-  }
-
-  /* ---- B11 tagline reveal ---- */
-
-  .tagline-section {
-    padding: 80px 0;
-    text-align: center;
-  }
-
-  .tagline {
-    max-width: 680px;
-    margin: 0 auto;
-    font-weight: 700;
-    font-size: 48px; /* text-5xl */
-    line-height: 1;
-  }
-
-  .tagline .word {
-    display: inline-block;
+  .label { display: grid; gap: 2px; }
+  strong { font-size: 24px; letter-spacing: -.04em; }
+  .meaning, .platform { font: 13px/1.5 var(--font-mono); color: var(--cream-dim); }
+  .summary { font-size: 16px; font-weight: 500; color: var(--cream-dim); }
+  .status { display: block; color: var(--amber); font-size: 14px; }
+  .visit { padding: 12px; color: var(--cream); }
+  .visit:hover { background: var(--cream); color: var(--paper); }
+  .project:is(:hover, :focus-visible) strong { text-decoration: underline; text-underline-offset: 3px; }
+  .project:is(:hover, :focus-visible) img { animation: hop .4s steps(5); }
+  @keyframes hop { 50% { translate: 0 -7px; } }
+  .name { padding-right: 36px; margin-bottom: 24px; }
+  .name p { color: var(--cream-dim); font-size: 14px; }
+  #about > p + p { margin-top: 16px; }
+  #panels article { padding: 32px 0; }
+  :global(html:has(dialog[open])) { overflow: hidden; }
+  dialog {
+    margin: auto;
+    width: min(530px, 92vw);
+    max-height: 88dvh;
+    overscroll-behavior: contain;
+    padding: 0 24px 24px;
+    background: var(--paper);
     color: var(--cream);
-    transition: color var(--dur) var(--ease-fluid);
+    border: 3px solid;
+    box-shadow: 6px 6px #181934;
   }
-
-  :global(html.js) .tagline:not(.is-visible) .word {
-    color: rgba(252, 237, 210, 0.3);
+  dialog::backdrop { background: rgb(16 21 51 / .64); }
+  dialog form { position: sticky; top: 0; display: flex; justify-content: end; height: 24px; z-index: 1; }
+  form button { position: absolute; right: -14px; top: 10px; background: var(--paper); }
+  @media (min-width: 105rem) {
+    .intro { width: 66%; }
   }
-
-  .tagline.is-visible .word {
-    color: var(--cream);
+  @media (max-width: 65rem) {
+    .project { grid-template-columns: 52px 18% 1fr; }
+    .platform { display: none; }
   }
-
-  /* ---- residents ---- */
-
-  .residents {
-    scroll-margin-top: 96px;
-    padding: 32px 0;
-    display: grid;
-    gap: 24px;
+  @media (max-width: 53rem) {
+    .cover { --scene: min(245vw, 1250px); height: auto; padding: 86px 0 calc(var(--scene) * .26); }
+    .intro { position: static; text-align: center; width: 100%; }
+    .intro :is(h1, p) { margin-inline: auto; }
+    h1 { font-size: clamp(60px, 13vw, 76px); }
+    .intro p { font-size: clamp(14px, 3.9vw, 16px); }
   }
-
-  .cards {
-    display: grid;
-    gap: 24px;
-  }
-
-  /* ---- ethos ---- */
-
-  .ethos {
-    padding: 64px 0 32px;
-  }
-
-  .rules {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
-    gap: 32px;
-  }
-
-  .rule h3 {
-    font-weight: 700;
-    font-size: 18px; /* text-lg */
-    line-height: 28px;
-    margin-bottom: 8px;
-  }
-
-  .rule p {
-    color: var(--cream-dim);
-    font-size: 14px; /* text-sm */
-    line-height: 20px;
-  }
-
-  /* ---- closing CTA ---- */
-
-  .closing {
-    text-align: center;
-    padding: 80px 0 32px;
-  }
-
-  .closing h2 {
-    font-weight: 700;
-    font-size: 36px; /* text-4xl */
-    line-height: 40px;
-  }
-
-  .closing p {
-    max-width: 680px;
-    margin: 16px auto 32px;
-    color: var(--cream-dim);
-    font-size: 18px; /* text-lg */
-    line-height: 28px;
-  }
-
-  @media (max-width: 40rem) {
-    h1 {
-      font-size: 36px; /* text-4xl */
-      line-height: 40px;
-    }
-    .tagline {
-      font-size: 36px; /* text-4xl */
-      line-height: 40px;
-    }
-    .hero {
-      padding-top: 16px;
-    }
+  @media (max-width: 42rem) {
+    .project { grid-template-columns: 44px 1fr; gap: 3px 12px; padding: 17px 4px 17px 0; }
+    .project img { grid-row: 1/3; }
+    .label { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 9px; }
+    .summary, .status { font-size: 14px; line-height: 1.45; }
+    .meaning { font-size: 12px; }
+    .visit { margin-right: -10px; }
+    strong { font-size: 21px; }
+    h2 { font-size: 38px; }
+    dialog { padding: 0 16px 16px; }
+    form button { right: -8px; }
+    .name { gap: 10px; }
   }
 </style>
-
-<script>
-  // B11 tagline reveal: one IntersectionObserver on the section; the words
-  // then light up one at a time in reading order via per word transition
-  // delays on the shared fluid curve.
-  const tagline = document.querySelector('[data-tagline]');
-  if (tagline) {
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduced || !('IntersectionObserver' in window)) {
-      tagline.classList.add('is-visible');
-    } else {
-      const io = new IntersectionObserver(
-        (entries) => {
-          for (const entry of entries) {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('is-visible');
-              io.unobserve(entry.target);
-            }
-          }
-        },
-        { threshold: 0.5 },
-      );
-      io.observe(tagline);
-    }
-  }
-</script>
