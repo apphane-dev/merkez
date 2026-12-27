@@ -35,17 +35,16 @@ Without JavaScript, the project links jump to the details below the list.
 
 ## Publishing an experiment
 
-Add an entry to `atiklar` in `src/data/atiklar.ts` for work that never shipped.
-Use a unique slug for `id`, a `title` and a short `note` about what to look for.
-Set `preview` to the published demo URL for an interactive frame and a direct link.
-For a film, set `film.src` to the MP4 URL and `film.poster` to a 16:9 still.
-Add the interactive site to `links` so visitors can open it in a full tab.
-See the [archive](https://github.com/apphane-dev/atiklar) for the frame size message and hosting instructions.
-Each item in `links` takes a `label` and an `href` for a demo, recording or source.
-Use `[]` for a standalone note.
+Publish the files in the [archive](https://github.com/apphane-dev/atiklar).
+Use `<project>/<concept>` as the entry ID. Each part uses lowercase letters, digits and hyphens.
+The ID determines the archive folder and the page anchor. You can edit the title independently.
 
-[Atıklar](https://apphane.dev/atiklar/) lists entries in array order.
-Share an entry with `https://apphane.dev/atiklar/#<id>`.
+Add an entry to `atiklar` in `src/data/atiklar.ts` in display order.
+Use `...archive('apphane/bosphorus', 'demo')` for an interactive frame or
+`...archive('ses/tape-recorder', 'film')` for a video player and a link to the interactive site.
+Add a `title` and a short `note` about what to try. For a standalone note, set `id` and `links: []` directly.
+
+Share an entry with `https://apphane.dev/atiklar/#<project>/<concept>`.
 
 ## Sponsors
 
