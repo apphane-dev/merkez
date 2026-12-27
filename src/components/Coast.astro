@@ -6,6 +6,9 @@ import Cat from './Cat.astro';
   <div class="picture">
     <img class="pixel" src="/art/day.png" width="800" height="240" alt="" fetchpriority="high" />
     <img class="pixel night" src="/art/night.png" width="800" height="240" alt="" />
+    {[[372,47],[613,52],[475,31],[650,38],[360,15]].map(([x,y],n) => (
+      <i class="star" style={`left:${(x-2)/8}%;top:${(y-2)/2.4}%;--n:${n}`} />
+    ))}
     {[0, 1, 2].map(n => (
       <svg aria-hidden="true" class="bird" style={`--n:${n}`} viewBox="0 0 15 6" fill="currentColor">
         <path d="M0 0h4v1h2v1h1v1h1V2h1V1h2V0h4v1h-3v1h-2v1H9v2H6V3H5V2H3V1H0z"/>
@@ -77,6 +80,20 @@ import Cat from './Cat.astro';
   .night { position: absolute; inset: 0; opacity: 0; transition: opacity .45s; }
   :global([data-night]) .night { opacity: 1; }
   .bird, i { position: absolute; }
+  .star { opacity: 0; }
+  @media (prefers-reduced-motion: no-preference) {
+    :global([data-night]) .star {
+      width: .625cqw;
+      aspect-ratio: 1;
+      background: #fff4d2;
+      clip-path: polygon(40% 0,60% 0,60% 40%,100% 40%,100% 60%,60% 60%,60% 100%,40% 100%,40% 60%,0 60%,0 40%,40% 40%);
+      animation: twinkle 8s steps(3) calc(-3.1s * var(--n)) infinite;
+    }
+  }
+  @keyframes twinkle {
+    0%, 12%, 100% { opacity: 0; scale: .4; }
+    6% { opacity: 1; scale: 1; }
+  }
   .bird {
     width: 1.65%;
     top: 28%;
