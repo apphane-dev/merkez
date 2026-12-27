@@ -106,12 +106,13 @@ import { projects } from '../data/projects';
   panels.hidden = true;
   function showPanel() {
     const article = articles.find(item => '#' + item.id === location.hash);
+    // A queued close can arrive after Forward restores the project URL.
+    const current = dialog.querySelector('article');
+    if (current) panels.append(current);
     if (!article) {
       dialog.close();
       return;
     }
-    const current = dialog.querySelector('article');
-    if (current) panels.append(current);
     dialog.append(article);
     dialog.setAttribute('aria-labelledby', article.id + '-title');
     if (!dialog.open) dialog.showModal();
@@ -131,9 +132,11 @@ import { projects } from '../data/projects';
   });
   window.addEventListener('hashchange', showPanel);
   dialog.addEventListener('close', () => {
+    if (dialog.open) return;
     const current = dialog.querySelector('article');
-    if (current) panels.append(current);
-    if (location.hash !== '#' + current?.id) return;
+    if (!current) return;
+    panels.append(current);
+    if (location.hash !== '#' + current.id) return;
     if (history.state?.panel) history.back();
     else history.replaceState(null, '', location.pathname + location.search);
   });
