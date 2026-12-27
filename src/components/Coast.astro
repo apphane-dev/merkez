@@ -146,7 +146,8 @@ import Cat from './Cat.astro';
       width: 5.25cqw;
       height: 100%;
       background: url(/art/sup.png) 0 0 / 1200% 100% no-repeat;
-      animation: paddle 1.6s steps(12, jump-none) infinite, crossing 60s steps(266) -5s infinite;
+      animation: paddle 1.6s steps(12, jump-none) infinite, crossing 60s steps(266) infinite backwards;
+      animation-delay: 18s;
     }
   }
   @keyframes paddle {
@@ -173,7 +174,8 @@ import Cat from './Cat.astro';
       width: 4cqw;
       height: 100%;
       background: url(/art/visitor.png) 0 0 / 800% 200%;
-      animation: cross 25s steps(80) 2s infinite both, poses 25s steps(1) 2s infinite both;
+      animation: cross 25s steps(80) infinite both, poses 25s steps(1) infinite both;
+      animation-delay: 8s;
     }
   }
   @keyframes cross {
