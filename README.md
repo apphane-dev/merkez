@@ -37,6 +37,8 @@ Without JavaScript, the project links jump to the details below the list.
 
 Add an entry to `atiklar` in `src/data/atiklar.ts` for work that never shipped.
 Use a unique slug for `id`, a `title` and a short `note` about what to look for.
+Set `preview` to the published demo URL for an interactive frame and a direct link.
+See the [archive](https://github.com/apphane-dev/atiklar) for the frame size message and hosting instructions.
 Each item in `links` takes a `label` and an `href` for a demo, recording or source.
 Use `[]` for a standalone note.
 
