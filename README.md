@@ -42,6 +42,7 @@ The ID determines the archive folder and the page anchor. You can edit the title
 Add an entry to `atiklar` in `src/data/atiklar.ts` in display order.
 Use `...archive('apphane/bosphorus', 'demo')` for an interactive frame or
 `...archive('ses/tape-recorder', 'film')` for a video player and a link to the interactive site.
+For films, put `film.mp4` and a 16:9 `poster.jpg` beside `index.html` in the archive’s `public/<project>/<concept>/` folder.
 Add a `title` and a short `note` about what to try. For a standalone note, set `id` and `links: []` directly.
 
 Share an entry with `https://apphane.dev/atiklar/#<project>/<concept>`.
