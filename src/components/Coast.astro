@@ -18,6 +18,9 @@ import Cat from './Cat.astro';
     {[[33,86],[37,93],[45,82],[46,89],[41,98],[28,92],[49,85],[48,94],[26,84],[20,97]].map(([x,y],n) => (
       <i class="glint" style={`left:${x}%;top:${y}%;--n:${n}`} />
     ))}
+    <div class="bay" aria-hidden="true">
+      <i class="sup pixel" />
+    </div>
     <div class="porch" aria-hidden="true">
       <i class="visitor pixel" />
     </div>
@@ -127,6 +130,33 @@ import Cat from './Cat.astro';
   @keyframes glint {
     0%, 60%, 100% { scale: 0 1; }
     80% { scale: 1.45 1; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .bay {
+      position: absolute;
+      left: 21%;
+      bottom: .125cqw;
+      width: 28cqw;
+      height: 3cqw;
+      pointer-events: none;
+      /* Trace the bushes on both shores. */
+      clip-path: polygon(0 0, 100% 0, 98% 46%, 96% 54%, 89% 67%, 88% 100%, 5% 100%, 3% 70%, 3% 35%);
+    }
+    .sup {
+      width: 5.25cqw;
+      height: 100%;
+      background: url(/art/sup.png) 0 0 / 1200% 100% no-repeat;
+      animation: paddle 1.6s steps(12, jump-none) infinite, crossing 60s steps(266) -5s infinite;
+    }
+  }
+  @keyframes paddle {
+    to { background-position-x: 100%; }
+  }
+  @keyframes crossing {
+    0%, 100% { translate: 28cqw; scale: 1 1; }
+    40% { translate: -100%; scale: 1 1; animation-timing-function: steps(1); }
+    50% { translate: -100%; scale: -1 1; }
+    90% { translate: 28cqw; scale: -1 1; animation-timing-function: steps(1); }
   }
   .porch {
     position: absolute;
