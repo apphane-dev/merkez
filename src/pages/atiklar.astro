@@ -44,10 +44,24 @@ const description = 'Experiments that never shipped but are still worth a look.'
             referrerpolicy="no-referrer"
           ></iframe>
         )}
-        {(entry.preview || entry.links.length > 0) && (
+        {entry.film && (
+          <video
+            data-md-skip
+            controls
+            playsinline
+            preload="none"
+            width="1920"
+            height="1080"
+            aria-label={entry.title}
+            poster={entry.film.poster}
+            src={entry.film.src}
+          ></video>
+        )}
+        {(entry.preview || entry.film || entry.links.length > 0) && (
           <p class="links">
             {entry.preview && <a href={entry.preview}>Open demo</a>}
             {entry.links.map(link => <>{' '}<a href={link.href}>{link.label}</a></>)}
+            {entry.film && <>{' '}<a href={entry.film.src}>Watch MP4</a></>}
           </p>
         )}
       </article>
@@ -77,14 +91,15 @@ const description = 'Experiments that never shipped but are still worth a look.'
     overflow-wrap: anywhere;
   }
   article > p { max-width: var(--measure-text); }
-  iframe {
+  iframe, video {
     display: block;
     width: 100%;
-    height: 56.25cqw;
     margin-top: 20px;
     border: 0;
     border-radius: 8px;
   }
+  video { height: auto; background: #101126; }
+  iframe { height: 56.25cqw; }
   @container (max-width: 680px) {
     iframe { height: calc(100cqw + 260px); }
   }
