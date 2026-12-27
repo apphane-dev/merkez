@@ -1,0 +1,58 @@
+---
+import { atiklar } from '../data/atiklar';
+---
+
+<section class="wrap" id="atiklar" aria-labelledby="atiklar-title">
+  <header>
+    <div>
+      <h2 id="atiklar-title" lang="tr">Atıklar</h2>
+      <p>Experiments that never shipped but are still worth a look.</p>
+      {atiklar.length === 0 && <p class="empty" data-md-skip>Just the cat in here for now.</p>}
+    </div>
+    <img class="pixel" src="/art/atiklar.png" width="248" height="132" loading="lazy"
+      alt="An orange cat peeks out of a box of spare parts." data-md-skip />
+  </header>
+  {atiklar.map(entry => (
+    <article id={`atiklar-${entry.id}`}>
+      <h3>{entry.title}</h3>
+      <p>{entry.note}</p>
+      {entry.links.length > 0 && (
+        <p class="links">
+          {entry.links.map(link => <>{' '}<a href={link.href}>{link.label}</a></>)}
+        </p>
+      )}
+    </article>
+  ))}
+</section>
+
+<style>
+  section {
+    border-bottom: 1px solid var(--cream-faint);
+    padding-bottom: 32px;
+    scroll-margin-top: 24px;
+  }
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  h2 { font: 400 44px/.95 var(--font-display); }
+  p { color: var(--cream-dim); margin-top: 12px; }
+  .empty { margin-top: 6px; font: 14px/1.5 var(--font-mono); }
+  img { height: auto; width: min(32%, 248px); }
+  article {
+    border-top: 1px dashed var(--cream-faint);
+    margin-top: 24px;
+    padding-top: 24px;
+    overflow-wrap: anywhere;
+  }
+  h3 { font-size: 22px; letter-spacing: -.03em; }
+  article p { max-width: var(--measure-text); }
+  .links { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+  @media (max-width: 42rem) {
+    header { flex-direction: column; align-items: start; gap: 16px; }
+    h2 { font-size: 38px; }
+    img { width: min(80%, 200px); align-self: center; }
+  }
+</style>

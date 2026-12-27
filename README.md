@@ -33,6 +33,16 @@ The home page includes the full project details in HTML and Markdown.
 With JavaScript, the browser moves the selected project into a dialog.
 Without JavaScript, the project links jump to the details below the list.
 
+## Publishing an experiment
+
+Add an entry to `atiklar` in `src/data/atiklar.ts` for work that never shipped.
+Use a unique slug for `id`, a `title` and a short `note` about what to look for.
+Each item in `links` takes a `label` and an `href` for a demo, recording or source.
+Use `[]` for a standalone note.
+
+The home page lists entries in array order under [Atıklar](https://apphane.dev/#atiklar).
+Share an entry with `https://apphane.dev/#atiklar-<id>`.
+
 ## Sponsors
 
 The sponsors wall is fetched at build time from the maintainer's public GitHub
