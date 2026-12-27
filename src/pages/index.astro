@@ -29,7 +29,7 @@ import { projects } from '../data/projects';
           <li>
             <a class="project" href={`#${project.id}`} aria-haspopup="dialog">
               <img class="pixel" width="52" height="52" alt="" src={`/art/${project.id}.png`} />
-              <span class="label">
+              <span class="word-label">
                 <strong lang={project.turkish ? 'tr' : undefined}>{project.name}</strong>
                 {project.turkish && <span class="meaning">{project.turkish.meaning}</span>}
               </span>
@@ -179,9 +179,8 @@ import { projects } from '../data/projects';
     padding: 18px 22px 18px 2px;
     color: var(--cream);
   }
-  .label { display: grid; gap: 2px; }
   strong { font-size: 24px; letter-spacing: -.04em; }
-  .meaning, .platform { font: 13px/1.5 var(--font-mono); color: var(--cream-dim); }
+  .platform { font: 13px/1.5 var(--font-mono); color: var(--cream-dim); }
   .summary { font-size: 16px; font-weight: 500; color: var(--cream-dim); }
   .status { display: block; color: var(--amber); font-size: 14px; }
   .visit { padding: 12px; color: var(--cream); }
@@ -225,9 +224,7 @@ import { projects } from '../data/projects';
   @media (max-width: 42rem) {
     .project { grid-template-columns: 44px 1fr; gap: 3px 12px; padding: 17px 4px 17px 0; }
     .project img { grid-row: 1/3; }
-    .label { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 9px; }
     .summary, .status { font-size: 14px; line-height: 1.45; }
-    .meaning { font-size: 12px; }
     .visit { margin-right: -10px; }
     strong { font-size: 21px; }
     h2 { font-size: 38px; }
