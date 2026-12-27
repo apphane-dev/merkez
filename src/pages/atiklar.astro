@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import SiteHeader from '../components/site/SiteHeader.astro';
 import SiteFooter from '../components/site/SiteFooter.astro';
+import OtherApphane from '../components/OtherApphane.astro';
 import { atiklar } from '../data/atiklar';
 
 const description = 'Experiments that never shipped but are still worth a look.';
@@ -23,6 +24,7 @@ const description = 'Experiments that never shipped but are still worth a look.'
       <article id={entry.id}>
         <h2>{entry.title}</h2>
         <p>{entry.note}</p>
+        {entry.id === 'the-other-apphane' && <OtherApphane />}
         {entry.links.length > 0 && (
           <p class="links">
             {entry.links.map(link => <>{' '}<a href={link.href}>{link.label}</a></>)}
@@ -38,21 +40,23 @@ const description = 'Experiments that never shipped but are still worth a look.'
 
 <style>
   main {
-    max-width: var(--measure-text);
     padding-block: clamp(32px, 7vw, 88px);
   }
   header, .back { text-align: center; }
-  img { height: auto; margin: 0 auto 24px; }
+  img { width: min(60%, 248px); height: auto; margin: 0 auto 16px; }
   h1 { font: 400 clamp(56px, 8vw, 84px)/.95 var(--font-display); }
   p { color: var(--cream-dim); margin-top: 12px; }
   header p { font-size: 18px; line-height: 1.5; }
   .empty { font: 14px/1.5 var(--font-mono); }
   article {
+    container-type: inline-size;
+    scroll-margin-top: 16px;
     border-top: 1px dashed var(--cream-faint);
     margin-top: 32px;
     padding-top: 24px;
     overflow-wrap: anywhere;
   }
+  article > p { max-width: var(--measure-text); }
   h2 { font-size: 24px; letter-spacing: -.03em; }
   .links { display: flex; flex-wrap: wrap; gap: 8px 24px; }
   .back { margin-top: 36px; font-weight: 700; }

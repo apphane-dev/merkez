@@ -1,0 +1,284 @@
+---
+import { projects } from '../data/projects';
+
+const icons = {
+  nehir: 'M0 4h2V3h2V2h3v1h2v1h3V3h2V2h2v2h-2v1h-2v1H9V5H7V4H4v1H2v1H0zm0 5h2V8h2V7h3v1h2v1h3V8h2V7h2v2h-2v1h-2v1H9v-1H7V9H4v1H2v1H0zm0 5h2v-1h2v-1h3v1h2v1h3v-1h2v-1h2v2h-2v1h-2v1H9v-1H7v-1H4v1H2v1H0z',
+  kahraman: 'M7 1h2v9H7zm-1 2v7H1V9h1V7h1V6h1V4h1V3zm4 1h1v2h1v1h1v2h1v1h-4zM0 11h16v1h-1v1h-1v1h-2v1H4v-1H2v-1H1v-1H0z',
+  karkas: 'M6 1h4v1h2v1h2v1h1v8h-2v1h-2v1H9v1H7v-1H5v-1H3v-1H1V4h1V3h2V2h2zm0 3H4v1h2v1h4V5h2V4h-2V3H6zM3 7v4h2v1h2V8H5V7zm10 0h-2v1H9v4h2v-1h2z',
+  eczane: 'M6 1h4v5h5v4h-5v5H6v-5H1V6h5z',
+  ses: 'M1 6h2v4H1zm3-3h2v10H4zm3-2h2v14H7zm3 4h2v6h-2zm3 1h2v4h-2z',
+};
+
+// Centers in the 640 × 360 illustration.
+const windows = [
+  ['nehir', 412, 187],
+  ['kahraman', 472, 187],
+  ['karkas', 532, 187],
+  ['eczane', 419, 265],
+  ['ses', 525, 265],
+] as const;
+const stars = [[27, 61], [225, 45], [315, 29], [385, 51], [607, 80], [560, 50], [354, 149], [286, 172]];
+const position = ([x, y]: number[]) => ({ left: (x / 640) * 100 + '%', top: (y / 360) * 100 + '%' });
+const rooms = windows.map(([id, x, y]) => {
+  const project = projects.find(project => project.id === id);
+  if (!project) throw new Error(`Missing project for the ${id} window`);
+  return { id, project, style: position([x, y]) };
+});
+---
+
+<section class="hero" aria-label="Interactive homepage preview" data-md-skip>
+  <div class="intro">
+    <h3>A house for<br /><span>small, sharp tools.</span></h3>
+    <p>Open-source apps and developer tools. <span>Each has a Turkish name and a single job.</span></p>
+    <div class="actions">
+      <a class="explore" href="/#residents">
+        Explore projects
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M7 1h2v10h2V9h2V7h2v3h-2v2h-2v2H9v2H7v-2H5v-2H3v-2H1V7h2v2h2v2h2z" />
+        </svg>
+      </a>
+      <span>or pick a window</span>
+    </div>
+  </div>
+  <div class="scene paused">
+    <img src="/art/other-apphane/bosphorus.png" alt="A house overlooking the Bosphorus at dusk. Each window leads to a project." width="640" height="360" />
+    <img class="ferry" src="/art/other-apphane/ferry.png" width="95" height="29" alt="" style={position([189, 282])} />
+    <img class="shore" src="/art/other-apphane/shore.png" width="400" height="35" alt="" style={position([0, 280])} />
+    {stars.map((point, i) => <i aria-hidden="true" style={{ ...position(point), animationDelay: -1.7 * i + 's' }} />)}
+    <button class="motion" data-bosphorus-motion type="button" aria-label="Pause animation" title="Pause animation" hidden>
+      <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true">
+        <path d="M3 2h4v12H3zm6 0h4v12H9z" />
+        <path d="M3 2h2v1h2v1h2v1h2v1h2v1h2v2h-2v1h-2v1H9v1H7v1H5v1H3z" />
+      </svg>
+    </button>
+    <nav aria-label="Project windows">
+      {rooms.map(({ id, project, style }) => (
+        <a
+          class="window"
+          href={`/#${id}`}
+          style={style}
+          aria-label={`${project.name}. ${project.tagline}`}
+        >
+          <svg viewBox="0 0 16 16" fill="currentColor" fill-rule="evenodd" shape-rendering="crispEdges" aria-hidden="true">
+            <path d={icons[id]} />
+          </svg>
+          <span lang="tr">{project.name}</span>
+        </a>
+      ))}
+    </nav>
+  </div>
+</section>
+
+<style>
+  .hero {
+    --ink: #0c0d23;
+    --cream: #fff3da;
+    --cream-faint: #ccc7ff30;
+    --amber: #ffbf52;
+    --ember: #ffda84;
+    position: relative;
+    overflow: clip;
+    margin-top: 20px;
+    border-radius: 8px;
+    background: #0e102e;
+  }
+  .intro {
+    position: absolute;
+    z-index: 1;
+    top: 22%;
+    left: 7%;
+    color: #fff4d8;
+  }
+  h3 {
+    font: 400 7.15cqw/.86 var(--font-display);
+    text-shadow: 0 .05em #160f37;
+  }
+  h3 span { color: var(--amber); }
+  .intro p {
+    max-width: 35cqw;
+    font-size: clamp(16px, 1.5cqw, 30px);
+    line-height: 1.52;
+    margin-top: 1.6cqw;
+    font-weight: 500;
+    text-shadow: 0 1px 5px #171637;
+  }
+  .intro p span { display: block; }
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: 1.55cqw;
+    margin-top: 2.2cqw;
+  }
+  .actions span {
+    font: 400 clamp(12px, 1cqw, 22px)/1.3 var(--font-mono);
+    color: #fff1d9;
+    text-shadow: 0 1px 2px #181433, 0 0 6px #181433;
+  }
+  .explore {
+    display: inline-flex;
+    align-items: center;
+    gap: 1em;
+    background: var(--amber);
+    color: #251539;
+    padding: .8em 1.3em;
+    font-size: clamp(16px, 1.24cqw, 28px);
+    line-height: 1.25;
+    font-weight: 700;
+    box-shadow: 0 4px #cf682d, 0 7px #271537;
+    border-radius: 6px;
+    border-top: 2px solid #ffdf85;
+    transition: translate .15s, background-color .15s;
+  }
+  .explore:hover { background: var(--ember); translate: 0 -2px; }
+  .explore:active { translate: 0 3px; }
+  @container (680px < width <= 1100px) {
+    .hero { padding-top: 5cqw; }
+    .intro { top: 20%; }
+    h3 { font-size: 7cqw; }
+    .intro p { max-width: 46cqw; }
+    .actions span { display: none; }
+  }
+  @container (max-width: 680px) {
+    .hero { padding-top: 32px; }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 12px auto auto 15%;
+      width: 2px;
+      height: 2px;
+      box-shadow: 23cqw 42px #7375a0, 62cqw 78px #b69fc4, -10cqw 82px #ebc987,
+        78cqw 116px #8887a4, 9cqw 66px #796799, 36cqw 10px #dae4fc,
+        76cqw 164px #b8897c, -9cqw 110px #7f7298, 2cqw 266px #957db9,
+        74cqw 282px #e3c2b0, 72cqw 250px #736896, -4cqw 290px #ffc585;
+    }
+    .intro { position: relative; inset: auto; margin: auto; text-align: center; }
+    h3 { font-size: min(13.5cqw, 82px); }
+    .intro p { max-width: min(94%, 420px); margin: 20px auto 0; font-size: clamp(15px, 4cqw, 17px); }
+    .actions { justify-content: center; margin: 24px auto 0; }
+    .actions span { display: none; }
+    .scene { width: 184%; margin: -4% 0 0 -84%; }
+    .ferry, .shore { display: none; }
+  }
+  .scene {
+    position: relative;
+    user-select: none;
+  }
+  img {
+    width: 100%;
+    height: auto;
+    image-rendering: pixelated;
+  }
+  .shore {
+    position: absolute;
+    width: calc(400 / 640 * 100%);
+    pointer-events: none;
+  }
+  .ferry {
+    position: absolute;
+    width: calc(95 / 640 * 100%);
+  }
+  .motion {
+    position: absolute;
+    right: 2cqw;
+    bottom: 1.5cqw;
+    padding: 11px;
+    color: var(--cream);
+    border: 1px solid var(--cream-faint);
+    border-radius: 6px;
+    background: var(--ink);
+    cursor: pointer;
+  }
+  .motion:hover { color: var(--amber); }
+  .motion path:last-child, .paused .motion path:first-child { display: none; }
+  .paused .motion path:last-child { display: block; }
+  .paused .ferry, .paused i { animation-play-state: paused; }
+  @media (prefers-reduced-motion: reduce) {
+    .motion { display: none; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .ferry {
+      animation: crossing 58s linear -21s infinite, bob 3s steps(2) infinite alternate;
+    }
+  }
+  @keyframes crossing {
+    from { translate: 140%; }
+    to { translate: -300%; }
+  }
+  @keyframes bob { to { transform: translateY(-4%); } }
+  .window, i {
+    position: absolute;
+    translate: -50% -50%;
+  }
+  .window {
+    display: grid;
+    place-items: center;
+    width: max(6.25%, 44px);
+    aspect-ratio: 1;
+    color: #612237;
+  }
+  .window svg {
+    width: 43%;
+    transition: scale .2s ease;
+  }
+  .window span {
+    position: absolute;
+    bottom: 112%;
+    padding: 4px 12px 6px;
+    background: var(--cream);
+    color: var(--ink);
+    box-shadow: 0 3px 0 #281630;
+    font: clamp(22px, 2cqw, 36px)/1 var(--font-display);
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    translate: 0 6px;
+    transition: translate .2s ease, opacity .2s ease;
+  }
+  .window span::after {
+    content: '';
+    position: absolute;
+    left: calc(50% - 6px);
+    top: 100%;
+    border: 6px solid transparent;
+    border-top-color: var(--cream);
+  }
+  .window:is(:hover, :focus-visible) {
+    background: radial-gradient(closest-side, #fffbbc, transparent);
+    color: #381332;
+    z-index: 1;
+  }
+  .window:is(:hover, :focus-visible) svg { scale: 1.14; }
+  .window:is(:hover, :focus-visible) span { visibility: visible; opacity: 1; translate: 0; }
+  i {
+    background: #fff5bf;
+    width: .32%;
+    aspect-ratio: 1;
+    box-shadow: 0 0 8px #ffc990;
+    opacity: 0;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    i { animation: twinkle 4s steps(6) infinite; }
+  }
+  i::after {
+    content: '';
+    position: absolute;
+    inset: -100% 0;
+    background: inherit;
+  }
+  @keyframes twinkle {
+    0%, 60%, 100% { opacity: 0; scale: .5; }
+    77% { opacity: 1; scale: 1.3; }
+  }
+</style>
+
+<script>
+  const motion = document.querySelector<HTMLButtonElement>('[data-bosphorus-motion]')!;
+  const scene = motion.closest('.scene')!;
+  scene.classList.remove('paused');
+  motion.hidden = false;
+  motion.addEventListener('click', () => {
+    const paused = scene.classList.toggle('paused');
+    motion.title = paused ? 'Play animation' : 'Pause animation';
+    motion.setAttribute('aria-label', motion.title);
+  });
+</script>
