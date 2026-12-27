@@ -40,8 +40,8 @@ Use a unique slug for `id`, a `title` and a short `note` about what to look for.
 Each item in `links` takes a `label` and an `href` for a demo, recording or source.
 Use `[]` for a standalone note.
 
-The home page lists entries in array order under [Atıklar](https://apphane.dev/#atiklar).
-Share an entry with `https://apphane.dev/#atiklar-<id>`.
+[Atıklar](https://apphane.dev/atiklar/) lists entries in array order.
+Share an entry with `https://apphane.dev/atiklar/#<id>`.
 
 ## Sponsors
 

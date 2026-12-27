@@ -1,15 +1,16 @@
 ---
 import { getPublishedWriting } from '../../lib/writing';
 const writing = await getPublishedWriting();
+const home = Astro.url.pathname === '/';
 ---
 
 <footer class="wrap bottom">
   <span>© {new Date().getFullYear()} apphane</span>
   <nav aria-label="Footer">
     <a href="/#residents">Projects</a>
-    <a href="/#atiklar" lang="tr">Atıklar</a>
+    {!home && <a href="/atiklar/" lang="tr">Atıklar</a>}
     {writing.length > 0 && <a href="/writing/">Writing</a>}
-    <a href="/recommendations/">Recommendations</a>
+    {!home && <a href="/recommendations/">Recommendations</a>}
     <a href="/sponsors/">Sponsors</a>
     <a href="/rss.xml">RSS</a>
     <a href="/llms.txt">llms.txt</a>
