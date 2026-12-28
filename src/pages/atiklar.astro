@@ -2,9 +2,9 @@
 import Base from '../layouts/Base.astro';
 import SiteHeader from '../components/site/SiteHeader.astro';
 import SiteFooter from '../components/site/SiteFooter.astro';
-import { atiklar } from '../data/atiklar';
+import { atiklar, games } from '../data/atiklar';
 
-const description = 'Experiments that never shipped but are still worth a look.';
+const description = 'Puzzle games, short films and experiments from the workshop.';
 ---
 
 <Base title="Atıklar | apphane" description={description}>
@@ -16,8 +16,26 @@ const description = 'Experiments that never shipped but are still worth a look.'
         alt="An orange cat peeks out of a box of spare parts." data-md-skip />
       <h1 lang="tr">Atıklar</h1>
       <p>{description}</p>
-      {atiklar.length === 0 && <p class="empty" data-md-skip>Just the cat in here for now.</p>}
     </header>
+
+    <section id="games" aria-labelledby="games-title">
+      <h2 id="games-title">Mini games</h2>
+      <div class="games">
+        {games.map(game => (
+          <article id={game.id}>
+            <a href={game.url} aria-label={`Play ${game.title}`} tabindex="-1" data-md-skip>
+              <img src={game.url + 'poster.webp'} alt="" width="800" height="540" loading="lazy" />
+            </a>
+            <h3>{game.title}</h3>
+            <p>{game.note}</p>
+            <p class="links">
+              <a href={game.url} aria-label={`Play game · ${game.title}`}>Play game</a>{' '}
+              <a href={game.source} aria-label={`Source for ${game.title}`}>Source</a>
+            </p>
+          </article>
+        ))}
+      </div>
+    </section>
 
     <script is:inline>
       // Sandboxed previews have an opaque origin. Match the sending window to its frame.
@@ -77,19 +95,31 @@ const description = 'Experiments that never shipped but are still worth a look.'
     padding-block: clamp(32px, 7vw, 88px);
   }
   header, .back { text-align: center; }
-  img { width: min(60%, 248px); height: auto; margin: 0 auto 16px; }
+  header img { width: min(60%, 248px); height: auto; margin: 0 auto 16px; }
   h1 { font: 400 clamp(56px, 8vw, 84px)/.95 var(--font-display); }
   p { color: var(--cream-dim); margin-top: 12px; }
   header p { font-size: 18px; line-height: 1.5; }
-  .empty { font: 14px/1.5 var(--font-mono); }
-  article {
-    container-type: inline-size;
+  article, section {
     scroll-margin-top: 16px;
+    overflow-wrap: anywhere;
+  }
+  main > article, section {
     border-top: 1px dashed var(--cream-faint);
     margin-top: 32px;
     padding-top: 24px;
-    overflow-wrap: anywhere;
   }
+  main > article { container-type: inline-size; }
+  .games {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    gap: 32px 24px;
+    margin-top: 20px;
+  }
+  .games article { display: flex; flex-direction: column; }
+  .games img { width: 100%; height: auto; border-radius: 8px; }
+  .games h3 { margin-top: 16px; font-size: 20px; letter-spacing: -.03em; }
+  .games p { margin-top: 8px; }
+  .games .links { margin-top: auto; padding-top: 12px; }
   article > p { max-width: var(--measure-text); }
   iframe, video {
     display: block;

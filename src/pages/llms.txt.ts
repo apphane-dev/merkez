@@ -28,7 +28,7 @@ export async function GET(context: APIContext) {
       '## Pages',
       '',
       `- [Home](${md('/')}): Project descriptions, examples and install commands.`,
-      `- [Atıklar](${md('/atiklar/')}): Experiments that never shipped.`,
+      `- [Atıklar](${md('/atiklar/')}): Puzzle games, short films and demos.`,
       `- [Writing](${md('/writing/')}): Project updates, articles, and notes, newest first.`,
       `- [Recommendations](${md('/recommendations/')}): Tools, libraries, and services we use, each with why and any relationship disclosed.`,
       `- [Sponsors](${md('/sponsors/')}): What sponsorship funds and how to support the work.`,
