@@ -1,5 +1,6 @@
 ---
 const links = [
+  { href: '/games/', title: 'Oyunlar', meaning: 'games', art: 'games', note: 'Adaptive learning games for Russian speakers.' },
   { href: '/atiklar/', title: 'Atıklar', meaning: 'scraps', art: 'atiklar', note: 'Puzzle games, short films and demos.' },
   { href: '/recommendations/', title: 'Aletler', meaning: 'tools', art: 'toolbox', note: 'My picks for coding and testing.' },
 ];
@@ -34,7 +35,7 @@ const links = [
     list-style: none;
     padding: 0;
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 16px 32px;
     padding-bottom: 32px;
     border-bottom: 1px solid var(--cream-faint);
@@ -45,13 +46,13 @@ const links = [
     align-items: center;
     gap: 16px;
   }
-  img { width: clamp(84px, 10vw, 124px); height: auto; }
+  img { width: clamp(84px, 8vw, 112px); height: auto; }
   strong { font: 400 32px/1 var(--font-display); }
   svg { display: inline-block; vertical-align: baseline; margin-left: 6px; transition: translate .15s steps(2); }
   .note { display: block; text-wrap: pretty; font-size: 15px; line-height: 1.45; color: var(--cream-dim); }
   .destination:is(:hover, :focus-visible) :is(strong, svg) { color: var(--amber); }
   .destination:is(:hover, :focus-visible) svg { translate: 4px; }
-  @media (max-width: 46rem) {
+  @media (max-width: 62rem) {
     ul { grid-template-columns: 1fr; gap: 20px; }
     .destination { gap: 12px; }
     .note { font-size: 14px; }

@@ -13,7 +13,7 @@ export async function GET(context: APIContext) {
     [
       '# apphane',
       '',
-      '> apphane is a collection of open source tools by Aleksei Gurianov.',
+      '> apphane is a collection of tools and learning games by Aleksei Gurianov.',
     ],
     [
       '## Projects',
@@ -28,6 +28,7 @@ export async function GET(context: APIContext) {
       '## Pages',
       '',
       `- [Home](${md('/')}): Project descriptions, examples and install commands.`,
+      `- [Adaptive learning games](${md('/games/')}): German, Turkish and maths games for Russian speakers, with video walkthroughs.`,
       `- [Atıklar](${md('/atiklar/')}): Puzzle games, short films and demos.`,
       `- [Writing](${md('/writing/')}): Project updates, articles, and notes, newest first.`,
       `- [Recommendations](${md('/recommendations/')}): Tools, libraries, and services we use, each with why and any relationship disclosed.`,
@@ -44,7 +45,7 @@ export async function GET(context: APIContext) {
   sections.push([
     '## Optional',
     '',
-    '- [GitHub](https://github.com/apphane-dev): Source code for every project.',
+    '- [GitHub](https://github.com/apphane-dev): Open source projects.',
     `- [RSS](${new URL('/rss.xml', site).href}): Feed of the writing archive.`,
   ]);
 
