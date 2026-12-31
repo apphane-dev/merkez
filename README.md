@@ -47,6 +47,16 @@ Add a `title` and a short `note` about what to try. For a standalone note, set `
 
 Share an entry with `https://apphane.dev/atiklar/#<project>/<concept>`.
 
+## Learning games
+
+`/games/` lists three browser games for Russian speakers. Each game keeps its source in a private repository. Publish only the production files, licenses and media.
+
+Run `mise run build` and then `bash scripts/stage-games.sh` to preview the site with Wortlinge and Звездолов. The script checks the release archives against their SHA-256 digests. The [archive](https://github.com/apphane-dev/atiklar) hosts Бюро находок на Босфоре because the two language games together exceed the file limit for a Pages project.
+
+For each update, attach the production files to an archive release as `<game>.tar.gz` with `index.html` at the root. Update the release and digest in the deployment that hosts the game. Keep voice files and license notices in the package. Exclude source maps, development notes and test pages.
+
+Put each walkthrough in `public/walkthroughs/` as an MP4 under 25 MiB. Keep its cover and caption files in `public/art/games/`. Set the links, dimensions and duration in `src/pages/games.astro`.
+
 ## Sponsors
 
 The sponsors wall is fetched at build time from the maintainer's public GitHub

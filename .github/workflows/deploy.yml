@@ -38,6 +38,8 @@ jobs:
           # sponsorships) overrides the repo token if the GitHub App token
           # ever loses access to the GraphQL query.
           SPONSORS_TOKEN: ${{ secrets.SPONSORS_GITHUB_TOKEN || github.token }}
+      - name: Install learning games
+        run: bash scripts/stage-games.sh
       - name: Deploy to Cloudflare Pages
         # Call wrangler directly rather than via cloudflare/wrangler-action.
         # The action runs `npm i wrangler` inside the repo, which triggers npm's
